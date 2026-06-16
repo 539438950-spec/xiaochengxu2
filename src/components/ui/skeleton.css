@@ -1,0 +1,98 @@
+/* 骨架屏样式 */
+
+.skeleton {
+  background: linear-gradient(90deg, #f0e6f6 25%, #e8d5f0 50%, #f0e6f6 75%);
+  background-size: 200% 100%;
+}
+
+.skeleton--animate {
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton--rounded {
+  border-radius: 8px;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 运势页骨架屏布局 */
+.horoscope-skeleton {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.horoscope-skeleton__chart {
+  width: 100%;
+  padding-bottom: 100%;
+  border-radius: 50%;
+}
+
+.horoscope-skeleton__date {
+  width: 60%;
+  height: 28px;
+  margin: 0 auto;
+}
+
+.horoscope-skeleton__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.horoscope-skeleton__tab {
+  width: 48px;
+  height: 28px;
+}
+
+.horoscope-skeleton__scores {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.horoscope-skeleton__score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.horoscope-skeleton__score-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.horoscope-skeleton__score-bar {
+  flex: 1;
+  height: 12px;
+}
+
+.horoscope-skeleton__score-num {
+  width: 32px;
+  height: 16px;
+}
+
+.horoscope-skeleton__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.horoscope-skeleton__text-title {
+  width: 40%;
+  height: 18px;
+}
+
+.horoscope-skeleton__text-body {
+  width: 100%;
+  height: 14px;
+}
+
+.horoscope-skeleton__text-body:last-child {
+  width: 70%;
+}

@@ -1,0 +1,219 @@
+.level-badge-card {
+  padding: 24px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  border: 1px solid rgba(236,72,153,0.12);
+}
+
+.level-badge-icon-wrap {
+  margin-bottom: 8px;
+}
+
+.level-badge-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: linear-gradient(135deg, #fce7f3, #f5e6ff);
+  position: relative;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+}
+
+.level-badge-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #ec4899;
+  opacity: 0.3;
+}
+
+.level-badge-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.level-badge-sub {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+/* 经验条 */
+.level-xp-bar-wrap {
+  margin: 12px 0 8px;
+  padding: 0 8px;
+}
+
+.level-xp-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.level-xp-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: #fce7f3;
+  overflow: hidden;
+}
+
+.level-xp-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  transition: width 0.6s ease;
+}
+
+/* 升级任务 */
+.level-tasks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.level-task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdf2f8;
+}
+
+.level-task-icon {
+  font-size: 16px;
+}
+
+.level-task-label {
+  flex: 1;
+  font-size: 12px;
+  color: #374151;
+}
+
+.level-task-xp {
+  font-size: 11px;
+  color: #ec4899;
+  font-weight: 600;
+}
+
+/* 成长路径 */
+.level-path {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  position: relative;
+  padding: 0 4px;
+}
+
+.level-path::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  background: #e5e7eb;
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.level-path-node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  z-index: 1;
+  position: relative;
+  opacity: 0.4;
+}
+
+.level-path-node.active {
+  opacity: 1;
+  border-color: #ec4899;
+  background: #fce7f3;
+}
+
+.level-path-node.current {
+  border-color: #ec4899;
+  background: linear-gradient(135deg, #fce7f3, #f5e6ff);
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.3);
+}
+
+.level-path-node-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.level-path-node-label {
+  font-size: 9px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.level-path-node-name {
+  font-size: 8px;
+  color: #9ca3af;
+  line-height: 1.1;
+  max-width: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 暗色模式 */
+.dark .level-badge-name {
+  color: #f3e8ff;
+}
+
+.dark .level-badge-sub,
+.dark .level-xp-bar-label {
+  color: #a78bbd;
+}
+
+.dark .level-badge-icon {
+  background: linear-gradient(135deg, #3d1f4e, #2d1840);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.1);
+}
+
+.dark .level-badge-icon::after {
+  border-color: #f472b6;
+}
+
+.dark .level-xp-bar {
+  background: #3d1f4e;
+}
+
+.dark .level-path::before {
+  background: rgba(236, 72, 153, 0.15);
+}
+
+.dark .level-path-node {
+  background: #2d1840;
+  border-color: rgba(236, 72, 153, 0.2);
+}
+
+.dark .level-path-node.active {
+  border-color: #f472b6;
+  background: #3d1f4e;
+}
+
+.dark .level-path-node.current {
+  background: linear-gradient(135deg, #3d1f4e, #2d1840);
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.15);
+}

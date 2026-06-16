@@ -1,0 +1,251 @@
+/* 本命星盘页面: 不给 Canvas 祖先添加 contain/isolation/overflow:hidden，避免同层渲染失效 */
+
+.birth-chart-page {
+  min-height: 100vh;
+  padding: 28px 20px 120px;
+  color: #55213f;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 0, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+  box-sizing: border-box;
+}
+
+.birth-chart-header {
+  margin-bottom: 16px;
+  padding: 22px 18px;
+  border-radius: 28px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 18px 42px rgba(190, 24, 93, 0.12);
+}
+
+.birth-chart-title {
+  display: block;
+  color: #55213f;
+  font-size: 34px;
+  line-height: 1.16;
+  font-weight: 900;
+}
+
+.birth-chart-subtitle {
+  display: block;
+  margin-top: 8px;
+  color: #be185d;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.wheel-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding: 16px 0;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(236, 72, 153, 0.14);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.date-bar {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 14px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(236, 72, 153, 0.14);
+}
+
+.date-nav-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0f7;
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  color: #be185d;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.date-display {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff0f7, #ffffff);
+  border: 1px solid rgba(236, 72, 153, 0.14);
+}
+
+.date-display__text {
+  display: block;
+  color: #55213f;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.date-display__hint {
+  display: block;
+  margin-top: 2px;
+  color: #8b5a73;
+  font-size: 12px;
+}
+
+.info-card {
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.info-card__title {
+  display: block;
+  margin-bottom: 14px;
+  color: #55213f;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.asc-display {
+  text-align: center;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 240, 247, 0.74);
+  border: 1px solid rgba(236, 72, 153, 0.12);
+}
+
+.asc-display__sign {
+  display: block;
+  margin-bottom: 8px;
+  color: #be185d;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.asc-display__desc,
+.empty-hint__sub {
+  display: block;
+  color: #8b5a73;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.planet-row,
+.aspect-row,
+.transit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.12);
+}
+
+.planet-row:last-child,
+.aspect-row:last-child,
+.transit-row:last-child {
+  border-bottom: none;
+}
+
+.planet-row__left,
+.planet-row__right,
+.planet-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planet-row__left {
+  min-width: 0;
+}
+
+.planet-row__name,
+.aspect-row__pair,
+.transit-row__name {
+  color: #55213f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.planet-row__sign,
+.aspect-row__type,
+.transit-row__sign {
+  color: #be185d;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.planet-row__degree,
+.aspect-row__angle {
+  color: #8b5a73;
+  font-size: 13px;
+}
+
+.planet-row__house,
+.planet-row__retro,
+.transit-row__retro {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.planet-row__house {
+  color: #be185d;
+  background: #fff0f7;
+}
+
+.planet-row__retro,
+.transit-row__retro {
+  color: #ef4444;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.empty-hint {
+  padding: 70px 24px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+}
+
+.empty-hint__icon {
+  display: block;
+  margin-bottom: 20px;
+  color: #be185d;
+  font-size: 64px;
+}
+
+.empty-hint__text {
+  display: block;
+  margin-bottom: 10px;
+  color: #55213f;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+@media screen and (max-width: 430px) {
+  .birth-chart-page {
+    padding: 20px 14px 110px;
+  }
+
+  .birth-chart-title {
+    font-size: 30px;
+  }
+
+  .planet-row,
+  .aspect-row,
+  .transit-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

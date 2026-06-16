@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>星运指南 — UI 改版原型预览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #fdf2f8; --bg-card: #ffffff; --text-primary: #2d1040;
+    --text-secondary: #6b7280; --accent: #ec4899; --accent-light: #fce7f3;
+    --border: rgba(236,72,153,0.15); --gradient: linear-gradient(135deg, #ec4899, #8b5cf6);
+  }
+  [data-theme="dark"] {
+    --bg-primary: #1a1025; --bg-card: #2d1840; --text-primary: #f3e8ff;
+    --text-secondary: #a78bbd; --accent: #f472b6; --accent-light: #3d1f4e;
+    --border: rgba(236,72,153,0.25);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary); color: var(--text-primary);
+    max-width: 420px; margin: 0 auto; min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ===== NAV TABS ===== */
+  .demo-nav { display: flex; overflow-x: auto; padding: 12px; gap: 8px; background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .demo-nav::-webkit-scrollbar { display: none; }
+  .demo-tab { flex-shrink: 0; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; background: var(--accent-light); color: var(--accent); border: none; transition: all 0.2s; }
+  .demo-tab.active { background: var(--gradient); color: #fff; }
+  .demo-tab:hover { opacity: 0.85; }
+  .demo-section { display: none; padding: 16px; }
+  .demo-section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section-title .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--gradient); color: #fff; }
+  .section-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+
+  /* ===== PHONE FRAME ===== */
+  .phone-frame { background: #000; border-radius: 40px; padding: 12px; margin: 12px 0; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .phone-screen { background: var(--bg-primary); border-radius: 28px; overflow: hidden; min-height: 500px; }
+
+  /* ===== SKELETON ===== */
+  .skeleton { background: linear-gradient(90deg, #f0e6f6 25%, #e8d5f0 50%, #f0e6f6 75%); background-size: 200% 100%; animation: shimmer 1.5s ease-in-out infinite; border-radius: 8px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* ===== STARFIELD BG ===== */
+  .starfield { position: relative; overflow: hidden; min-height: 200px; background: linear-gradient(135deg, #1a1025 0%, #2d1040 50%, #1a0520 100%); }
+  .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 2s ease-in-out infinite alternate; }
+  @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+
+  /* ===== COMMON ===== */
+  .card { background: var(--bg-card); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .btn { padding: 12px 24px; border-radius: 24px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: var(--gradient); color: #fff; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-sm { padding: 6px 16px; font-size: 12px; }
+  .score-bar { height: 8px; border-radius: 4px; background: var(--accent-light); overflow: hidden; flex: 1; }
+  .score-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .tag { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+
+  /* ===== 1. SKELETON DEMO ===== */
+  .skeleton-chart { width: 260px; height: 260px; border-radius: 50%; margin: 20px auto; }
+  .skeleton-date { width: 60%; height: 28px; margin: 12px auto; border-radius: 14px; }
+  .skeleton-tabs { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+  .skeleton-tab { width: 48px; height: 28px; border-radius: 14px; }
+  .skeleton-score-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+  .skeleton-icon { width: 24px; height: 24px; }
+  .skeleton-bar { flex: 1; height: 8px; }
+  .skeleton-num { width: 32px; height: 16px; }
+  .skeleton-text { height: 14px; margin: 8px 0; }
+
+  /* ===== 2. ONBOARDING ===== */
+  .onboard-screen { padding: 40px 24px; text-align: center; min-height: 400px; display: flex; flex-direction: column; justify-content: center; }
+  .onboard-screen h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .onboard-screen p { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+  .picker-group { display: flex; gap: 8px; margin: 12px 0; justify-content: center; }
+  .picker-col { flex: 1; }
+  .picker-col label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-align: left; padding-left: 4px; }
+  .picker-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-size: 15px; text-align: center; outline: none; }
+  .picker-input:focus { border-color: var(--accent); }
+  .fortune-result { text-align: center; padding: 20px; }
+  .fortune-score-big { font-size: 64px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .fortune-score-label { font-size: 14px; color: var(--text-secondary); }
+  .fortune-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .fortune-card-item { background: var(--accent-light); border-radius: 12px; padding: 12px 8px; font-size: 12px; line-height: 1.5; }
+
+  /* ===== 3. EMPTY STATE ===== */
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 32px; }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state .title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .empty-state .desc { font-size: 13px; color: var(--text-secondary); text-align: center; margin-bottom: 24px; line-height: 1.6; }
+
+  /* ===== 4. DARK MODE ===== */
+  .theme-toggle { position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--gradient); border: none; color: #fff; font-size: 20px; cursor: pointer; z-index: 999; box-shadow: 0 4px 16px rgba(236,72,153,0.4); transition: transform 0.2s; }
+  .theme-toggle:hover { transform: scale(1.1); }
+  .dark-demo-card { background: var(--bg-card); border-radius: 12px; padding: 16px; margin: 8px 0; border: 1px solid var(--border); }
+
+  /* ===== 5. SHARE CARD ===== */
+  .share-card { background: linear-gradient(135deg, #fdf2f8, #f5e6ff, #ede9fe); border-radius: 20px; padding: 24px; text-align: center; margin: 12px 0; position: relative; overflow: hidden; }
+  .share-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(236,72,153,0.08) 0%, transparent 70%); }
+  .share-card .sign-icon { font-size: 48px; margin-bottom: 8px; }
+  .share-card .date { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
+  .share-card .score-big { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .share-card .label { font-size: 13px; color: var(--text-secondary); }
+  .share-card .summary { font-size: 12px; color: var(--text-primary); margin-top: 12px; padding: 10px; background: rgba(255,255,255,0.6); border-radius: 10px; line-height: 1.6; }
+  .share-card .brand { font-size: 10px; color: var(--text-secondary); margin-top: 12px; opacity: 0.6; }
+  .share-card .qrcode-placeholder { width: 60px; height: 60px; background: rgba(0,0,0,0.06); border-radius: 8px; margin: 12px auto 0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-secondary); }
+
+  /* ===== 6. SIGN-IN ===== */
+  .signin-card { text-align: center; padding: 24px; }
+  .signin-streak { display: flex; justify-content: center; gap: 6px; margin: 16px 0; }
+  .signin-day { width: 40px; height: 40px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; background: var(--accent-light); color: var(--text-secondary); }
+  .signin-day.done { background: var(--gradient); color: #fff; }
+  .signin-day.today { border: 2px solid var(--accent); background: var(--bg-card); color: var(--accent); font-weight: 600; }
+  .signin-reward { margin-top: 16px; padding: 12px; border-radius: 12px; background: linear-gradient(135deg, rgba(236,72,153,0.1), rgba(139,92,246,0.1)); font-size: 13px; }
+
+  /* ===== 7. AD PLACEMENT ===== */
+  .ad-slot { background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 12px; padding: 16px; margin: 12px 0; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .ad-slot .ad-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .ad-slot .ad-text { flex: 1; }
+  .ad-slot .ad-title { font-size: 14px; font-weight: 600; }
+  .ad-slot .ad-desc { font-size: 11px; color: #92400e; opacity: 0.7; }
+  .ad-slot .ad-btn { padding: 6px 14px; border-radius: 16px; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 600; border: none; }
+  .ad-label { font-size: 10px; color: var(--text-secondary); text-align: center; margin-top: 4px; opacity: 0.5; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 12px 0; }
+  .compare-table th, .compare-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+  .compare-table th { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+  .compare-table .highlight { color: var(--accent); font-weight: 700; }
+
+  /* ===== LAYOUT MAP ===== */
+  .layout-page { background: var(--bg-card); border-radius: 16px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border); }
+  .layout-page-title { font-size: 14px; font-weight: 700; padding: 10px 14px; background: var(--gradient); color: #fff; display: flex; align-items: center; gap: 8px; }
+  .layout-page-title .sub { font-size: 11px; font-weight: 400; opacity: 0.85; }
+  .layout-area { border-bottom: 1px solid var(--border); padding: 10px 14px; }
+  .layout-area:last-child { border-bottom: none; }
+  .layout-area-label { font-size: 10px; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .layout-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .layout-btn { padding: 5px 12px; border-radius: 8px; font-size: 11px; display: flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary); }
+  .layout-btn.new { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+  .layout-btn.new::after { content: 'NEW'; font-size: 9px; background: var(--accent); color: #fff; padding: 1px 4px; border-radius: 4px; margin-left: 2px; }
+  .layout-btn.moved { border-style: dashed; }
+  .layout-tabbar { display: flex; justify-content: space-around; padding: 8px 0; background: var(--bg-primary); border-top: 1px solid var(--border); }
+  .layout-tab-item { text-align: center; font-size: 11px; color: var(--text-secondary); }
+  .layout-tab-item.active { color: var(--accent); font-weight: 600; }
+  .layout-tab-item .tab-icon { font-size: 16px; margin-bottom: 2px; }
+
+  /* ===== CALENDAR ===== */
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cal-header .month-title { font-size: 16px; font-weight: 700; }
+  .cal-nav { display: flex; gap: 8px; }
+  .cal-nav button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-size: 14px; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+  .cal-weekday { text-align: center; font-size: 11px; color: var(--text-secondary); padding: 4px 0; }
+  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-day { text-align: center; padding: 6px 0; border-radius: 10px; font-size: 12px; cursor: pointer; transition: all 0.15s; position: relative; }
+  .cal-day:hover { background: var(--accent-light); }
+  .cal-day.today { background: var(--gradient); color: #fff; font-weight: 700; }
+  .cal-day.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cal-day .score-dot { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; }
+  .cal-day .score-text { font-size: 9px; margin-top: 1px; }
+  .cal-day.past .score-text { color: var(--text-secondary); }
+  .cal-day.today .score-text { color: rgba(255,255,255,0.8); }
+  .cal-future .score-text { color: var(--text-secondary); opacity: 0.4; }
+  .cal-detail { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); }
+  .cal-detail-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .cal-detail-scores { display: flex; gap: 10px; margin: 8px 0; }
+  .cal-detail-score { text-align: center; flex: 1; }
+  .cal-detail-score .num { font-size: 20px; font-weight: 800; }
+  .cal-detail-score .lbl { font-size: 10px; color: var(--text-secondary); }
+  .cal-legend { display: flex; gap: 12px; margin-top: 10px; justify-content: center; }
+  .cal-legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text-secondary); }
+  .cal-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ===== LEVEL SYSTEM ===== */
+  .level-card { background: var(--bg-card); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid var(--border); }
+  .level-badge { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; position: relative; }
+  .level-badge::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0.3; }
+  .level-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .level-sub { font-size: 12px; color: var(--text-secondary); }
+  .xp-bar-wrap { margin: 16px 0 12px; }
+  .xp-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .xp-bar { height: 10px; border-radius: 5px; background: var(--accent-light); overflow: hidden; }
+  .xp-fill { height: 100%; border-radius: 5px; background: var(--gradient); transition: width 1s ease; }
+  .level-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .level-task { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 10px; background: var(--bg-primary); font-size: 12px; }
+  .level-task .icon { font-size: 18px; }
+  .level-task .xp { margin-left: auto; font-size: 11px; color: var(--accent); font-weight: 600; }
+  .level-path { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; position: relative; }
+  .level-path::before { content: ''; position: absolute; top: 50%; left: 24px; right: 24px; height: 2px; background: var(--border); z-index: 0; }
+  .level-path-node { width: 48px; height: 48px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 18px; background: var(--bg-card); border: 2px solid var(--border); z-index: 1; position: relative; }
+  .level-path-node.active { border-color: var(--accent); background: var(--accent-light); }
+  .level-path-node.locked { opacity: 0.4; }
+  .level-path-label { font-size: 9px; color: var(--text-secondary); margin-top: 4px; text-align: center; }
+
+  /* ===== COMPAT DESTINY ===== */
+  .destiny-score { font-size: 56px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .destiny-label { font-size: 14px; font-weight: 600; margin: 4px 0; }
+  .destiny-tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .destiny-tag { padding: 4px 12px; border-radius: 12px; font-size: 11px; background: var(--accent-light); color: var(--accent); }
+  .couple-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .couple-type { padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); background: var(--bg-primary); }
+  .couple-type .emoji { font-size: 24px; margin-bottom: 4px; }
+  .couple-type .name { font-size: 12px; font-weight: 600; }
+  .couple-type .desc { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* ===== TAROT NEW MODES ===== */
+  .tarot-mode { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-primary); margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+  .tarot-mode:hover { border-color: var(--accent); }
+  .tarot-mode-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  .tarot-mode-info { flex: 1; }
+  .tarot-mode-title { font-size: 14px; font-weight: 600; }
+  .tarot-mode-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .tarot-mode-arrow { font-size: 14px; color: var(--text-secondary); }
+  .daily-card-display { text-align: center; padding: 24px; }
+  .daily-card-img { width: 120px; height: 180px; border-radius: 12px; margin: 0 auto 12px; background: linear-gradient(135deg, #fdf2f8, #f5e6ff); display: flex; align-items: center; justify-content: center; font-size: 48px; border: 2px solid var(--border); }
+  .daily-card-meta { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="demo-nav">
+  <button class="demo-tab active" onclick="showSection('layout')">按钮分布</button>
+  <button class="demo-tab" onclick="showSection('calendar')">运势日历</button>
+  <button class="demo-tab" onclick="showSection('level')">用户等级</button>
+  <button class="demo-tab" onclick="showSection('destiny')">缘分配对</button>
+  <button class="demo-tab" onclick="showSection('tarot-new')">塔罗新玩法</button>
+  <button class="demo-tab" onclick="showSection('skeleton')">骨架屏</button>
+  <button class="demo-tab" onclick="showSection('onboard')">注册流程</button>
+  <button class="demo-tab" onclick="showSection('empty')">空状态</button>
+  <button class="demo-tab" onclick="showSection('share')">分享卡片</button>
+  <button class="demo-tab" onclick="showSection('signin')">每日签到</button>
+  <button class="demo-tab" onclick="showSection('ad')">广告位</button>
+  <button class="demo-tab" onclick="showSection('horoscope')">运势页</button>
+  <button class="demo-tab" onclick="showSection('compare')">竞品对比</button>
+</div>
+
+<!-- ========== 0a. BUTTON LAYOUT ========== -->
+<div id="sec-layout" class="demo-section active">
+  <div class="section-title">按钮分布总览 <span class="badge">全部功能入口</span></div>
+  <div class="section-desc">所有功能入口在 5 个 TabBar 页面中的位置规划，<span style="color:var(--accent);">粉色 NEW</span> = 新增功能。</div>
+
+  <!-- Page 1: 运势首页 -->
+  <div class="layout-page">
+    <div class="layout-page-title">🔮 运势（首页）<span class="sub">pages/index/index</span></div>
+    <div class="layout-area">
+      <div class="layout-area-label">Header 顶栏</div>
+      <div class="layout-btns">
+        <div class="layout-btn">♌ 星座切换</div>
+        <div class="layout-btn">♡ 配对</div>
+        <div class="layout-btn">↗ 分享</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">星盘区域（中间核心区）</div>
+      <div class="layout-btns">
+        <div class="layout-btn">◀▶ 前后日</div>
+        <div class="layout-btn">📅 日期选择器</div>
+        <div class="layout-btn new">📆 切换日历视图</div>
+        <div class="layout-btn">今天 / 昨天 / 明天</div>
+        <div class="layout-btn">本周 / 本月</div>
+        <div class="layout-btn">-1年 / -1月 / +1月 / +1年</div>
+        <div class="layout-btn">本命盘</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">运势概览</div>
+      <div class="layout-btns">
+        <div class="layout-btn">⭐综合 ❤️感情 💼事业 💰财运 💻健康 评分条</div>
+        <div class="layout-btn">📋 各维度运势详情</div>
+        <div class="layout-btn">幸运色 / 数字 / 速配</div>
+        <div class="layout-btn">📊 周运/月运</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">签到区（运势概览上方）</div>
+      <div class="layout-btns">
+        <div class="layout-btn new">🌙 每日签到入口</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">快捷入口网格</div>
+      <div class="layout-btns">
+        <div class="layout-btn">🔭 本命星盘</div>
+        <div class="layout-btn">🃏 塔罗占卜</div>
+        <div class="layout-btn">🌙 天象事件</div>
+        <div class="layout-btn">⭐ 十二星座</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: 星座 -->
+  <div class="layout-page">
+    <div class="layout-page-title">☀️ 星座<span class="sub">pages/signs/index</span></div>
+    <div class="layout-area">
+      <div class="layout-area-label">筛选栏</div>
+      <div class="layout-btns">
+        <div class="layout-btn">全部 / 🔥火 / 🌍土 / 💨风 / 💧水</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">星座卡片（点击进入详情）</div>
+      <div class="layout-btns">
+        <div class="layout-btn">♈白羊 ~ ♓双鱼 ×12</div>
+        <div class="layout-btn">综合评分角标</div>
+        <div class="layout-btn new">↗ 分享该星座今日运势</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">星座详情页 horoscope-detail</div>
+      <div class="layout-btns">
+        <div class="layout-btn">各维度运势详解</div>
+        <div class="layout-btn new">📆 查看该星座运势日历</div>
+        <div class="layout-btn">🎬 深度解读</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3: 配对 -->
+  <div class="layout-page">
+    <div class="layout-page-title">💕 配对<span class="sub">pages/compatibility/index</span></div>
+    <div class="layout-area">
+      <div class="layout-area-label">配对选择器</div>
+      <div class="layout-btns">
+        <div class="layout-btn">星座A选择器</div>
+        <div class="layout-btn">❤️ 图标</div>
+        <div class="layout-btn">星座B选择器</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">配对结果</div>
+      <div class="layout-btns">
+        <div class="layout-btn new">缘分值大数字 + 关系类型标签</div>
+        <div class="layout-btn">总分 / 爱情 / 事业 / 友情 / 家庭</div>
+        <div class="layout-btn">配对解读 + 优势 + 挑战</div>
+        <div class="layout-btn">🎬 深度报告</div>
+        <div class="layout-btn new">↗ 分享配对卡片给TA</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">快速配对网格</div>
+      <div class="layout-btns">
+        <div class="layout-btn">12×12 快速选择</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4: 塔罗 -->
+  <div class="layout-page">
+    <div class="layout-page-title">🃏 塔罗<span class="sub">pages/tarot/index</span></div>
+    <div class="layout-area">
+      <div class="layout-area-label">Tab: 探索</div>
+      <div class="layout-btns">
+        <div class="layout-btn new">🃏 每日一牌</div>
+        <div class="layout-btn new">👨‍👩‍👧 帮朋友占卜</div>
+        <div class="layout-btn new">⚔️ 双人对战</div>
+        <div class="layout-btn">单牌 / 三牌 / 感情 / 事业 牌阵</div>
+        <div class="layout-btn">抽牌 → 翻牌 → 解读</div>
+        <div class="layout-btn">🎬 深度解读</div>
+        <div class="layout-btn new">↗ 分享解读结果</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">Tab: 牌库</div>
+      <div class="layout-btns">
+        <div class="layout-btn">搜索 + 按花色筛选 78张牌</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">Tab: 记录</div>
+      <div class="layout-btns">
+        <div class="layout-btn">我的解读列表</div>
+        <div class="layout-btn new">每日一牌打卡记录</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5: 我的 -->
+  <div class="layout-page">
+    <div class="layout-page-title">👤 我的<span class="sub">pages/profile/index</span></div>
+    <div class="layout-area">
+      <div class="layout-area-label">用户信息区</div>
+      <div class="layout-btns">
+        <div class="layout-btn">头像 + 昵称</div>
+        <div class="layout-btn new">🌟 等级徽章 + 经验条</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">功能列表</div>
+      <div class="layout-btns">
+        <div class="layout-btn">我的星盘</div>
+        <div class="layout-btn">本命星盘</div>
+        <div class="layout-btn">多档案管理</div>
+        <div class="layout-btn new">📆 运势日历</div>
+        <div class="layout-btn new">🌙 签到记录</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">设置</div>
+      <div class="layout-btns">
+        <div class="layout-btn">每日运势推送</div>
+        <div class="layout-btn">天象提醒</div>
+        <div class="layout-btn new">深色模式</div>
+      </div>
+    </div>
+    <div class="layout-area">
+      <div class="layout-area-label">底部</div>
+      <div class="layout-btns">
+        <div class="layout-btn">关于 / 帮助与反馈</div>
+        <div class="layout-btn new">给我们评分</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TabBar -->
+  <div class="layout-page">
+    <div class="layout-page-title">📱 底部 TabBar（不变）</div>
+    <div class="layout-tabbar">
+      <div class="layout-tab-item active"><div class="tab-icon">✨</div>运势</div>
+      <div class="layout-tab-item"><div class="tab-icon">☀️</div>星座</div>
+      <div class="layout-tab-item"><div class="tab-icon">💕</div>配对</div>
+      <div class="layout-tab-item"><div class="tab-icon">🃏</div>塔罗</div>
+      <div class="layout-tab-item"><div class="tab-icon">👤</div>我的</div>
+    </div>
+    <div style="padding:10px 14px; font-size:12px; color:var(--text-secondary); line-height:1.6;">
+      TabBar 5 页结构不变。所有新功能以<strong>按钮/卡片/入口</strong>形式嵌入现有页面，不打乱用户已有的使用习惯。
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📊 按钮分布原则</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • <strong>零学习成本</strong>：新功能以入口卡片/按钮形式嵌入现有页面，不改 TabBar 结构<br>
+      • <strong>高频功能前置</strong>：签到 → 运势概览上方；日历 → 星盘区域可切换<br>
+      • <strong>商业化不打扰</strong>：所有内容当前免费开放，将来接入广告时再加门控<br>
+      • <strong>裂变无处不在</strong>：每个页面的分享按钮都带自定义标题+小程序码
+    </div>
+  </div>
+</div>
+
+<!-- ========== 0b. FORTUNE CALENDAR ========== -->
+<div id="sec-calendar" class="demo-section">
+  <div class="section-title">运势日历 <span class="badge">NEW</span></div>
+  <div class="section-desc">在星盘区域增加日历视图切换，一眼看到整月运势走势。已有 Calendar 组件可直接复用。</div>
+
+  <!-- Calendar Demo -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <div style="font-size:12px; color:var(--accent); font-weight:600;">✅ 日历视图效果</div>
+      <div style="font-size:11px; color:var(--text-secondary);">点击日期查看详情</div>
+    </div>
+    <div id="calendar-container"></div>
+  </div>
+
+  <!-- Calendar Detail -->
+  <div class="card" id="cal-detail-card" style="display:none;">
+    <div class="cal-detail-title">📅 6月15日 周一 · ♌狮子座运势</div>
+    <div class="cal-detail-scores">
+      <div class="cal-detail-score"><div class="num" style="color:#f472b6;">88</div><div class="lbl">综合</div></div>
+      <div class="cal-detail-score"><div class="num" style="color:#f43f5e;">92</div><div class="lbl">感情</div></div>
+      <div class="cal-detail-score"><div class="num" style="color:#3498db;">75</div><div class="lbl">事业</div></div>
+      <div class="cal-detail-score"><div class="num" style="color:#f39c12;">80</div><div class="lbl">财运</div></div>
+      <div class="cal-detail-score"><div class="num" style="color:#2ecc71;">85</div><div class="lbl">健康</div></div>
+    </div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.6; margin-top:8px;">
+      水星进入你的第10宫，沟通能力大幅提升，适合面试、提案和谈判。感情方面，月亮与金星和谐，单身者有望在社交场合遇到心仪对象。
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📐 入口交互设计</div>
+    <div style="background:var(--bg-primary); border-radius:12px; padding:14px;">
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">星盘区域下方，日期选择栏右侧：</div>
+      <div style="display:flex; align-items:center; gap:8px; justify-content:center;">
+        <span class="tag" style="background:var(--gradient); color:#fff;">今天</span>
+        <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">昨天</span>
+        <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">明天</span>
+        <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">本周</span>
+        <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">本月</span>
+        <span class="tag new" style="background:var(--accent-light); color:var(--accent); border:1.5px solid var(--accent); font-weight:600;">📆 日历</span>
+      </div>
+      <div style="font-size:11px; color:var(--text-secondary); margin-top:10px; line-height:1.6;">
+        点击「📆 日历」按钮 → 星盘区域折叠/收起 → 展开日历月视图<br>
+        日历中每天显示运势评分色点（🟢≥80 🟡60-79 🔴<60）<br>
+        点击某天 → 日历收起 → 星盘+运势区域显示该天数据
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🎨 日历配色规则</div>
+    <div class="cal-legend" style="justify-content:flex-start; margin-bottom:10px;">
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#22c55e;"></div>优秀 ≥80</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#eab308;"></div>一般 60-79</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#ef4444;"></div>低迷 &lt;60</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#d1d5db;"></div>未来（未生成）</div>
+    </div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.6;">
+      • 过去日期：根据缓存数据显示评分色点 + 小字体分数<br>
+      • 今天：渐变高亮背景，便于定位<br>
+      • 未来日期：灰色显示，表示尚未生成<br>
+      • 左右滑动或点击箭头切换月份
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">⚡ 技术实现要点</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • <strong>已有组件</strong>：`src/components/ui/data-display/calendar.tsx` 功能完备，支持单选/范围选择，可直接复用<br>
+      • <strong>数据来源</strong>：日历渲染时批量查询当月已缓存的运势数据（CacheManager 读取）<br>
+      • <strong>性能</strong>：仅加载有缓存数据的日期，未来日期灰色占位<br>
+      • <strong>交互</strong>：切换日历视图时用 CSS transition 做星盘区域折叠动画
+    </div>
+  </div>
+</div>
+
+<!-- ========== 1a. USER LEVEL ========== -->
+<div id="sec-level" class="demo-section">
+  <div class="section-title">用户成长等级 <span class="badge">NEW</span></div>
+  <div class="section-desc">通过签到、占卜、分享等行为积累经验，等级可视化增强留存和成就感。</div>
+
+  <!-- Level Demo -->
+  <div class="card">
+    <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:8px;">「我的」页面 — 等级展示区</div>
+    <div class="level-card">
+      <div class="level-badge" style="background: linear-gradient(135deg, #fce7f3, #f5e6ff);">🌟</div>
+      <div class="level-name">占星达人</div>
+      <div class="level-sub">Lv.3 · 已探索 47 天</div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-label"><span>经验值 680 / 1000</span><span>Lv.4</span></div>
+        <div class="xp-bar"><div class="xp-fill" style="width:68%;"></div></div>
+      </div>
+      <div class="level-tasks">
+        <div class="level-task"><span class="icon">🌙</span><span>每日签到</span><span class="xp">+10 XP</span></div>
+        <div class="level-task"><span class="icon">🃏</span><span>塔罗占卜</span><span class="xp">+20 XP</span></div>
+        <div class="level-task"><span class="icon">🔗</span><span>分享给好友</span><span class="xp">+15 XP</span></div>
+        <div class="level-task"><span class="icon">💕</span><span>配对查询</span><span class="xp">+10 XP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Path -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🗺️ 成长路径</div>
+    <div class="level-path">
+      <div class="level-path-node active"><span>🌟</span><div class="level-path-label">Lv.1<br>观星者</div></div>
+      <div class="level-path-node active"><span>✨</span><div class="level-path-label">Lv.2<br>星空学徒</div></div>
+      <div class="level-path-node active"><span>🔮</span><div class="level-path-label">Lv.3<br>占星达人</div></div>
+      <div class="level-path-node locked"><span>💫</span><div class="level-path-label">Lv.4<br>星象大师</div></div>
+      <div class="level-path-node locked"><span>👑</span><div class="level-path-label">Lv.5<br>命运先知</div></div>
+    </div>
+  </div>
+
+  <!-- Level details table -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📊 等级与经验值规则</div>
+    <div style="overflow-x:auto;">
+      <table class="compare-table" style="font-size:11px;">
+        <tr><th>等级</th><th>称号</th><th>所需 XP</th><th>解锁内容</th></tr>
+        <tr><td style="font-weight:600;">Lv.1</td><td>🌟 观星者</td><td>0</td><td>基础运势 + 星盘</td></tr>
+        <tr><td style="font-weight:600;">Lv.2</td><td>✨ 星空学徒</td><td>200</td><td>塔罗占卜 + 配对</td></tr>
+        <tr><td style="font-weight:600;">Lv.3</td><td>🔮 占星达人</td><td>500</td><td>运势日历 + 深度解读</td></tr>
+        <tr><td style="font-weight:600;">Lv.4</td><td>💫 星象大师</td><td>1000</td><td>月相专属运势解读</td></tr>
+        <tr><td style="font-weight:600;">Lv.5</td><td>👑 命运先知</td><td>2000</td><td>专属星盘主题 + 优先体验</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">💡 设计要点</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • <strong>展示位置</strong>：「我的」页面顶部，头像下方显示等级徽章和经验条<br>
+      • <strong>等级不高门槛</strong>：Lv.1 注册即得，签到 3 天即可升 Lv.2，保持正反馈<br>
+      • <strong>当前阶段</strong>：全部内容免费开放，等级仅作为成就展示，不加内容门控<br>
+      • <strong>数据存储</strong>：XP 和等级信息存入云数据库 user_profile，跨端同步
+    </div>
+  </div>
+</div>
+
+<!-- ========== 1b. DESTINY IN COMPATIBILITY ========== -->
+<div id="sec-destiny" class="demo-section">
+  <div class="section-title">缘分配对 <span class="badge">NEW</span></div>
+  <div class="section-desc">将「初见缘分值」整合到配对页，增加情侣关系类型分析，提升社交传播。</div>
+
+  <!-- Destiny Score Display -->
+  <div class="card">
+    <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:8px;">配对页 — 缘分值展示区（顶部）</div>
+    <div style="text-align:center; padding:16px; background:linear-gradient(135deg, rgba(252,231,243,0.5), rgba(245,230,255,0.5)); border-radius:14px;">
+      <div style="display:flex; justify-content:center; align-items:center; gap:12px; margin-bottom:8px;">
+        <div style="font-size:32px;">♏</div>
+        <div style="font-size:20px; color:var(--accent);">♡</div>
+        <div style="font-size:32px;">♌</div>
+      </div>
+      <div class="destiny-score">92</div>
+      <div class="destiny-label">缘分值</div>
+      <div class="destiny-tags">
+        <span class="destiny-tag">🔥 灵魂契合</span>
+        <span class="destiny-tag">💎 互补型</span>
+        <span class="destiny-tag">🌙 月亮合相</span>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
+        <button class="btn btn-primary btn-sm">查看详细配对</button>
+        <button class="btn btn-outline btn-sm">↗ 分享给TA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Couple Relationship Types -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">💑 情侣关系类型</div>
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">根据双方星座 + 星盘配置，AI 分析关系模式</div>
+    <div class="couple-types">
+      <div class="couple-type">
+        <div class="emoji">🔥🔥🔥</div>
+        <div class="name">灵魂伴侣型</div>
+        <div class="desc">水象×火象 · 激情驱动<br>感情分最高</div>
+      </div>
+      <div class="couple-type">
+        <div class="emoji">🤝</div>
+        <div class="name">事业搭档型</div>
+        <div class="desc">土象×土象 · 稳定务实<br>事业分最高</div>
+      </div>
+      <div class="couple-type">
+        <div class="emoji">🎭</div>
+        <div class="name">欢喜冤家型</div>
+        <div class="desc">风象×水象 · 吸引又摩擦<br>话题不断</div>
+      </div>
+      <div class="couple-type">
+        <div class="emoji">🌳</div>
+        <div class="name">成长伙伴型</div>
+        <div class="desc">风象×火象 · 互相激励<br>共同进步</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Card -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📤 分享配对结果（裂变关键）</div>
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">分享给对方 → 对方扫码进入 → 自动填入另一半星座 → 看到完整配对</div>
+    <div class="share-card" style="padding:20px;">
+      <div style="display:flex; justify-content:center; align-items:center; gap:16px; margin-bottom:8px;">
+        <div style="font-size:36px;">♏</div>
+        <div style="font-size:24px; color:var(--accent);">♡</div>
+        <div style="font-size:36px;">♌</div>
+      </div>
+      <div style="font-size:32px; font-weight:800; color:var(--accent);">92 分</div>
+      <div style="font-size:12px; color:var(--text-secondary); margin:4px 0;">天蝎座 × 狮子座 · 灵魂契合型</div>
+      <div style="font-size:11px; color:var(--text-primary); padding:8px; background:rgba(255,255,255,0.6); border-radius:8px; margin:8px 0; line-height:1.5;">
+        "你们的组合充满激情与默契，天蝎座深情与狮子座的自信完美互补..."
+      </div>
+      <div class="qrcode-placeholder" style="width:50px; height:50px;">📱 扫码</div>
+      <div class="brand">— 星运指南 — 扫码查看你们的配对</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">💡 与现有「初见运势」的关系</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • <strong>复用逻辑</strong>：初见运势的缘分值算法（星座匹配 + AI 评分）直接用于配对页<br>
+      • <strong>初见流程简化</strong>：新用户首次进入选完生日后，缘分值展示整合到配对页，不再单独一屏<br>
+      • <strong>双向互动</strong>：分享配对卡片给对方 → 对方扫码也能看 → 形成闭环裂变
+    </div>
+  </div>
+</div>
+
+<!-- ========== 1c. TAROT NEW MODES ========== -->
+<div id="sec-tarot-new" class="demo-section">
+  <div class="section-title">塔罗新玩法 <span class="badge">NEW</span></div>
+  <div class="section-desc">在现有塔罗牌阵基础上新增 3 种互动模式，提升使用频次和社交属性。</div>
+
+  <!-- Mode Cards -->
+  <div class="card">
+    <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:12px;">塔罗页 — 新增玩法入口</div>
+
+    <div class="tarot-mode">
+      <div class="tarot-mode-icon" style="background:linear-gradient(135deg,#fce7f3,#f5e6ff);">🃏</div>
+      <div class="tarot-mode-info">
+        <div class="tarot-mode-title">每日一牌</div>
+        <div class="tarot-mode-desc">每天自动翻一张指引牌，连续打卡记录成长</div>
+      </div>
+      <div class="tarot-mode-arrow">›</div>
+    </div>
+
+    <div class="tarot-mode">
+      <div class="tarot-mode-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">👨‍👩‍👧</div>
+      <div class="tarot-mode-info">
+        <div class="tarot-mode-title">帮朋友占卜</div>
+        <div class="tarot-mode-desc">选一个朋友星座，为TA抽牌解读，可分享</div>
+      </div>
+      <div class="tarot-mode-arrow">›</div>
+    </div>
+
+    <div class="tarot-mode">
+      <div class="tarot-mode-icon" style="background:linear-gradient(135deg,#dbeafe,#ede9fe);">⚔️</div>
+      <div class="tarot-mode-info">
+        <div class="tarot-mode-title">双人塔罗对战</div>
+        <div class="tarot-mode-desc">各自抽牌比拼解读，看谁更懂塔罗</div>
+      </div>
+      <div class="tarot-mode-arrow">›</div>
+    </div>
+  </div>
+
+  <!-- Daily Card -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🃏 每日一牌 — 打卡效果</div>
+    <div style="background:linear-gradient(135deg, rgba(252,231,243,0.3), rgba(245,230,255,0.3)); border-radius:14px; padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="font-size:12px; color:var(--text-secondary);">今日指引牌 · 6月7日</div>
+        <div style="font-size:11px; color:var(--accent); font-weight:600;">已打卡 5 天 🔥</div>
+      </div>
+      <div class="daily-card-display">
+        <div class="daily-card-img">⭐</div>
+        <div style="font-size:16px; font-weight:700;">星星 (The Star)</div>
+        <div style="font-size:12px; color:var(--accent); margin:4px 0;">正位 · 大阿尔卡纳</div>
+        <div style="font-size:12px; color:var(--text-secondary); line-height:1.6; margin-top:8px;">
+          今天充满希望与灵感，适合开启新计划。<br>保持乐观心态，好事正在路上。
+        </div>
+        <div class="daily-card-meta">💡 今日关键词：希望 · 灵感 · 信念</div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+        <button class="btn btn-primary btn-sm">✓ 已打卡</button>
+        <button class="btn btn-outline btn-sm">↗ 分享</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friend Reading -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">👨‍👩‍👧 帮朋友占卜</div>
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">选择朋友星座 → 选牌阵 → 抽牌 → 生成解读 → 分享给朋友</div>
+    <div style="background:var(--bg-primary); border-radius:12px; padding:14px;">
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">选择朋友的星座：</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span class="tag" style="background:var(--bg-card); border:1px solid var(--border); padding:6px 12px; border-radius:10px; font-size:12px;">♈ 白羊</span>
+        <span class="tag" style="background:var(--bg-card); border:1px solid var(--border); padding:6px 12px; border-radius:10px; font-size:12px;">♉ 金牛</span>
+        <span class="tag" style="background:var(--gradient); color:#fff; padding:6px 12px; border-radius:10px; font-size:12px;">♊ 双子 ✓</span>
+        <span class="tag" style="background:var(--bg-card); border:1px solid var(--border); padding:6px 12px; border-radius:10px; font-size:12px;">♋ 巨蟹</span>
+        <span style="font-size:12px; color:var(--text-secondary); padding:6px 8px;">... 共12个</span>
+      </div>
+      <div style="font-size:11px; color:var(--text-secondary); margin-top:10px; line-height:1.5;">
+        选择后进入与自身相同的牌阵流程（单牌/三牌/感情/事业），<br>
+        解读文案以"TA"为主语生成。最终生成带朋友星座的分享卡片。
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle Mode -->
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">⚔️ 双人塔罗对战</div>
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">两个人各抽一张牌，AI 对比解读，趣味性强，适合分享</div>
+    <div style="background:var(--bg-primary); border-radius:12px; padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="text-align:center;">
+          <div style="width:60px; height:90px; border-radius:8px; background:linear-gradient(135deg,#fdf2f8,#fce7f3); margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:24px; border:1.5px solid var(--border);">🌙</div>
+          <div style="font-size:11px; font-weight:600;"> ovar天蝎座</div>
+          <div style="font-size:10px; color:var(--text-secondary);">月亮 (正位)</div>
+        </div>
+        <div style="text-align:center; padding:0 8px;">
+          <div style="font-size:20px; color:var(--accent);">⚔️</div>
+          <div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">VS</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:90px; border-radius:8px; background:linear-gradient(135deg,#ede9fe,#f5e6ff); margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:24px; border:1.5px solid var(--border);">☀️</div>
+          <div style="font-size:11px; font-weight:600;">♌ 狮子座</div>
+          <div style="font-size:10px; color:var(--text-secondary);">太阳 (正位)</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; padding:10px; background:var(--accent-light); border-radius:10px; font-size:11px; color:var(--text-primary); line-height:1.6; text-align:center;">
+        🏆 <strong>天蝎座</strong> 胜出！月亮的直觉力 vs 太阳的行动力，<br>今天的情感洞察更胜一筹。
+      </div>
+      <div style="font-size:10px; color:var(--text-secondary); text-align:center; margin-top:8px;">
+        提示：对战通过分享邀请链接发起，对方点击后各自抽牌
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📊 在塔罗页 Tab 中的位置</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • <strong>Tab: 探索</strong>：顶部新增 3 个模式入口卡片（每日一牌/帮朋友/对战），原牌阵入口保持不变<br>
+      • <strong>Tab: 记录</strong>：分两个子 Tab — 「我的解读」和「每日一牌打卡」<br>
+      • <strong>对战功能</strong>：通过分享链接发起，对方无需提前安装小程序<br>
+      • <strong>当前阶段</strong>：每日一牌可先实现（逻辑最简单），帮朋友和对战后续迭代
+    </div>
+  </div>
+</div>
+
+<!-- ========== 1. SKELETON ========== -->
+<div id="sec-skeleton" class="demo-section active">
+  <div class="section-title">骨架屏 <span class="badge">优化前 vs 优化后</span></div>
+  <div class="section-desc">加载运势数据时，用骨架屏替代白屏/加载文字，大幅提升等待体感。</div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <!-- Before -->
+    <div class="card" style="text-align:center;">
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:12px; font-weight:600;">❌ 优化前</div>
+      <div style="padding:20px; background:#f9fafb; border-radius:12px; min-height:200px; display:flex; align-items:center; justify-content:center;">
+        <div style="font-size:13px; color:#9ca3af;">⏳ 正在生成专业运势...</div>
+      </div>
+    </div>
+    <!-- After -->
+    <div class="card" style="text-align:center;">
+      <div style="font-size:12px; color:var(--accent); margin-bottom:12px; font-weight:600;">✅ 优化后</div>
+      <div style="padding:20px; background:var(--bg-primary); border-radius:12px; min-height:200px;">
+        <div class="skeleton skeleton-chart"></div>
+        <div class="skeleton skeleton-date"></div>
+        <div class="skeleton-tabs">
+          <div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div>
+        </div>
+        <div class="skeleton-score-row"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-num"></div></div>
+        <div class="skeleton-score-row"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-num"></div></div>
+        <div class="skeleton-score-row"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-num"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2. ONBOARDING ========== -->
+<div id="sec-onboard" class="demo-section">
+  <div class="section-title">注册流程 <span class="badge">4屏→2屏</span></div>
+  <div class="section-desc">缩短首次进入流程，减少流失。</div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <!-- Before: 4 steps -->
+    <div>
+      <div style="font-size:12px; color:var(--text-secondary); font-weight:600; margin-bottom:8px; text-align:center;">❌ 当前：4步</div>
+      <div class="phone-frame"><div class="phone-screen">
+        <div style="display:flex; gap:4px; padding:8px; justify-content:center;">
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);"></div>
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);opacity:0.3"></div>
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);opacity:0.3"></div>
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);opacity:0.3"></div>
+        </div>
+        <div class="onboard-screen" style="background:linear-gradient(135deg,#fdf2f8,#f5e6ff);">
+          <div style="font-size:48px; margin-bottom:12px;">✨</div>
+          <h2>初次相遇，幸会啊</h2>
+          <p>让我们一起探索属于你的星空密码</p>
+          <button class="btn btn-outline" style="font-size:12px;">跳过 →</button>
+        </div>
+        <div style="text-align:center; padding:8px; font-size:11px; color:var(--text-secondary);">
+          第1/4屏 → 欢迎页（纯展示，无信息获取）
+        </div>
+      </div></div>
+    </div>
+    <!-- After: 2 steps -->
+    <div>
+      <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:8px; text-align:center;">✅ 改版：2步</div>
+      <div class="phone-frame"><div class="phone-screen">
+        <div style="display:flex; gap:4px; padding:8px; justify-content:center;">
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);"></div>
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--accent);opacity:0.3"></div>
+        </div>
+        <div class="onboard-screen" style="background:linear-gradient(135deg,#fdf2f8,#f5e6ff); padding-top:20px;">
+          <div style="font-size:36px; margin-bottom:8px;">✨</div>
+          <h2 style="font-size:18px;">想知道今天的运势吗？</h2>
+          <p style="font-size:13px; margin-bottom:16px;">告诉我你的生日，开启专属星盘</p>
+          <div class="picker-group">
+            <div class="picker-col"><label>年</label><select class="picker-input"><option>2000</option></select></div>
+            <div class="picker-col"><label>月</label><select class="picker-input"><option>5月</option></select></div>
+            <div class="picker-col"><label>日</label><select class="picker-input"><option>15日</option></select></div>
+          </div>
+          <div style="font-size:11px; color:var(--text-secondary); margin:8px 0;">出生时间和地点可选</div>
+          <button class="btn btn-primary" style="width:100%; margin-top:12px;">开始探索 🌟</button>
+        </div>
+        <div style="text-align:center; padding:8px; font-size:11px; color:var(--accent);">
+          1屏：欢迎+生日选择合并，直接获取关键信息
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📊 改版优势</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      • 从4步→2步，用户看到内容的时间缩短<strong>50%</strong><br>
+      • 删除"初见运势结果"（等3秒）和"点击进入"（多余一屏）<br>
+      • 第一屏直接获取生日（关键转化数据），跳过率降低<br>
+      • 保存后直接 switchTab 到首页，无中间阻断
+    </div>
+  </div>
+</div>
+
+<!-- ========== 3. EMPTY STATE ========== -->
+<div id="sec-empty" class="demo-section">
+  <div class="section-title">空状态设计</div>
+  <div class="section-desc">未设置出生信息 / 无占卜记录时的引导页面。</div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <div class="card">
+      <div style="font-size:12px; color:var(--text-secondary); font-weight:600; margin-bottom:8px;">未设置出生信息</div>
+      <div class="empty-state" style="padding:24px 16px; background:var(--bg-primary); border-radius:12px;">
+        <div class="icon">✦</div>
+        <div class="title">发现你的专属星盘</div>
+        <div class="desc">只需填写出生日期<br>即可查看每日运势和星盘</div>
+        <button class="btn btn-primary btn-sm">立即设置</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px; color:var(--text-secondary); font-weight:600; margin-bottom:8px;">无占卜记录</div>
+      <div class="empty-state" style="padding:24px 16px; background:var(--bg-primary); border-radius:12px;">
+        <div class="icon">🃏</div>
+        <div class="title">还没有占卜记录</div>
+        <div class="desc">塔罗牌将为你揭示<br>隐藏的答案和指引</div>
+        <button class="btn btn-primary btn-sm">开始占卜</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:12px; color:var(--text-secondary); font-weight:600; margin-bottom:8px;">帮助与反馈（现有 vs 改进）</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+      <div style="background:#f3f4f6; border-radius:10px; padding:16px; text-align:center;">
+        <div style="font-size:11px; color:#6b7280; margin-bottom:8px;">❌ 当前</div>
+        <div style="font-size:13px; color:#374151;">如有问题或建议，请联系我们</div>
+        <div style="font-size:11px; color:#9ca3af; margin-top:4px;">（一个空 Modal）</div>
+      </div>
+      <div style="background:var(--accent-light); border-radius:10px; padding:16px; text-align:center;">
+        <div style="font-size:11px; color:var(--accent); margin-bottom:8px;">✅ 改进</div>
+        <div style="font-size:13px;">💬 联系客服</div>
+        <div style="font-size:13px; margin-top:8px;">📋 意见反馈表单</div>
+        <div style="font-size:13px; margin-top:8px;">⭐ 给我们评分</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 4. SHARE CARD ========== -->
+<div id="sec-share" class="demo-section">
+  <div class="section-title">分享卡片</div>
+  <div class="section-desc">添加小程序码和自定义转发标题，提升裂变转化率。</div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+    <div class="card">
+      <div style="font-size:12px; color:var(--text-secondary); font-weight:600; margin-bottom:8px;">❌ 当前：无小程序码</div>
+      <div class="share-card">
+        <div class="sign-icon">♏</div>
+        <div class="date">2026年6月7日 周日</div>
+        <div class="score-big">92</div>
+        <div class="label">今日综合运势</div>
+        <div class="summary">今天适合主动出击，桃花运旺盛，把握身边的每一个机会。</div>
+        <div class="brand">— 星运指南 —</div>
+      </div>
+      <div style="text-align:center; font-size:11px; color:#ef4444; margin-top:8px;">⚠ 好友看到图片但无法进入小程序</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:8px;">✅ 改进：加小程序码</div>
+      <div class="share-card">
+        <div class="sign-icon">♏</div>
+        <div class="date">2026年6月7日 周日</div>
+        <div class="score-big">92</div>
+        <div class="label">今日综合运势</div>
+        <div class="summary">今天适合主动出击，桃花运旺盛，把握身边的每一个机会。</div>
+        <div class="qrcode-placeholder">📱 小程序码</div>
+        <div class="brand">— 星运指南 —</div>
+      </div>
+      <div style="text-align:center; font-size:11px; color:var(--accent); margin-top:8px;">✓ 扫码直达运势页，裂变闭环</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔄 转发卡片自定义</div>
+    <div style="background:var(--accent-light); border-radius:12px; padding:12px; margin-top:8px;">
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:4px;">微信转发卡片标题（onShareAppMessage）</div>
+      <div style="font-size:14px; font-weight:500;">"我是♏天蝎座，今日运势92分 → 看看你的"</div>
+    </div>
+    <div style="font-size:11px; color:var(--text-secondary); margin-top:8px; line-height:1.6;">
+      💡 带上星座符号和分数的标题，好友点击率可提升 2-3 倍。
+    </div>
+  </div>
+</div>
+
+<!-- ========== 5. SIGN-IN ========== -->
+<div id="sec-signin" class="demo-section">
+  <div class="section-title">每日签到</div>
+  <div class="section-desc">轻量签到系统，连续7天解锁特殊内容，提升 DAU。</div>
+
+  <div class="card">
+    <div class="signin-card">
+      <div style="font-size:16px; font-weight:600; margin-bottom:4px;">🌙 每日签到</div>
+      <div style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">已连续签到 4 天</div>
+      <div class="signin-streak">
+        <div class="signin-day done">周一<br>✓</div>
+        <div class="signin-day done">周二<br>✓</div>
+        <div class="signin-day done">周三<br>✓</div>
+        <div class="signin-day done">周四<br>✓</div>
+        <div class="signin-day today">今天</div>
+        <div class="signin-day">周六</div>
+        <div class="signin-day" style="position:relative;">周日<div style="position:absolute; top:-6px; right:-4px; font-size:10px; background:var(--accent); color:#fff; border-radius:50%; width:16px; height:16px; display:flex; align-items:center; justify-content:center;">🎁</div></div>
+      </div>
+      <button class="btn btn-primary" style="width:80%; margin:12px auto; display:block;">签到 +1</button>
+      <div class="signin-reward">
+        🎁 连续签到 7 天解锁：<strong>月相运势解读</strong>（基于出生日的月相专属运势）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6. AD ========== -->
+<div id="sec-ad" class="demo-section">
+  <div class="section-title">内容解锁策略 <span class="badge">分阶段</span></div>
+  <div class="section-desc">开发期免费开放全部内容，上线后逐步接入广告门控。</div>
+
+  <div class="card" style="background:linear-gradient(135deg, rgba(34,197,94,0.08), rgba(34,197,94,0.03)); border-color:rgba(34,197,94,0.2);">
+    <div style="font-size:14px; font-weight:700; margin-bottom:10px; color:#16a34a;">🟢 当前阶段：开发期</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      <strong>策略：所有内容免费开放</strong><br>
+      • 周运 / 月运：直接显示，无门控<br>
+      • 塔罗深度解读：抽牌后直接展示完整解读<br>
+      • 配对深度报告：点击即可查看 12 维度分析<br>
+      <br>
+      <strong>代码层面</strong>：用 feature flag 控制<br>
+      <code style="display:block; background:var(--bg-primary); padding:8px 10px; border-radius:8px; margin-top:6px; font-size:11px; white-space:pre; overflow-x:auto;">// src/utils/feature-flags.ts
+const FLAGS = {
+  AD_GATE_TAROT: false,    // 塔罗深度解读是否需要广告
+  AD_GATE_WEEKLY: false,   // 周运是否需要广告
+  AD_GATE_COMPAT: false,   // 配对报告是否需要广告
+}
+
+// 判断是否需要广告解锁
+function shouldRequireAd(feature: keyof typeof FLAGS): boolean {
+  return FLAGS[feature]  // 上线后改为 true
+}</code>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.03)); border-color:rgba(245,158,11,0.2);">
+    <div style="font-size:14px; font-weight:700; margin-bottom:10px; color:#d97706;">🟡 下一阶段：上线初期</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      <strong>策略：仅对高频增值内容加广告门控</strong><br>
+      • 塔罗深度解读：看 30s 视频解锁（每日 1 次免费）<br>
+      • 配对深度报告：看 30s 视频解锁<br>
+      • 日运保持完全免费（核心体验不动）<br>
+      <br>
+      <strong>需要接入的微信 API</strong>：<br>
+      <code style="display:block; background:var(--bg-primary); padding:8px 10px; border-radius:8px; margin-top:6px; font-size:11px; white-space:pre; overflow-x:auto;">wx.createRewardedVideoAd({
+  adUnitId: 'adunit-xxx'
+})
+// 注意：需要在微信公众平台 → 流量主 → 激励视频广告中创建</code>
+    </div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.03)); border-color:rgba(239,68,68,0.2);">
+    <div style="font-size:14px; font-weight:700; margin-bottom:10px; color:#dc2626;">🔴 第三阶段：成熟期</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      <strong>策略：周运/月运也加广告，日运保持免费</strong><br>
+      • 日运（综合/感情/事业/财运/健康）：始终免费<br>
+      • 周运详细解读：看广告解锁<br>
+      • 月运详细解读：看广告解锁<br>
+      • 塔罗深度 + 配对深度：保持广告门控<br>
+      <br>
+      <strong>前置条件</strong>：小程序累计独立访客(UV) ≥ 1000 才能开通流量主
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">📐 广告位 UI 预览（上线后启用）</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
+      <div style="border-radius:10px; padding:12px; background:linear-gradient(135deg,#fef3c7,#fde68a); opacity:0.6;">
+        <div style="font-size:11px; color:#92400e; font-weight:600;">塔罗深度解读</div>
+        <div style="font-size:10px; color:#92400e; opacity:0.7; margin-top:4px;">30s视频 · 解锁完整塔罗详解</div>
+        <div style="text-align:right; margin-top:6px;"><span style="font-size:10px; background:#f59e0b; color:#fff; padding:3px 10px; border-radius:12px;">🎬 观看</span></div>
+      </div>
+      <div style="border-radius:10px; padding:12px; background:linear-gradient(135deg,#fef3c7,#fde68a); opacity:0.6;">
+        <div style="font-size:11px; color:#92400e; font-weight:600;">配对深度分析</div>
+        <div style="font-size:10px; color:#92400e; opacity:0.7; margin-top:4px;">30s视频 · 12维度报告</div>
+        <div style="text-align:right; margin-top:6px;"><span style="font-size:10px; background:#f59e0b; color:#fff; padding:3px 10px; border-radius:12px;">🎬 观看</span></div>
+      </div>
+    </div>
+    <div style="text-align:center; font-size:10px; color:var(--text-secondary); margin-top:8px; opacity:0.5;">广告位预览 · 灰度显示表示暂未启用</div>
+  </div>
+</div>
+
+<!-- ========== 7. HOROSCOPE (with skeleton load) ========== -->
+<div id="sec-horoscope" class="demo-section">
+  <div class="section-title">运势页完整效果</div>
+  <div class="section-desc">骨架屏 → 加载完成 → 数据展示的过渡动画。</div>
+
+  <div class="phone-frame"><div class="phone-screen" id="horoscope-demo">
+    <div class="starfield" id="starfield-bg"></div>
+    <!-- Will be populated by JS -->
+  </div></div>
+
+  <div style="text-align:center; margin-top:12px;">
+    <button class="btn btn-outline btn-sm" onclick="toggleHoroscopeDemo()">🔄 切换：骨架屏 ↔ 加载完成</button>
+  </div>
+</div>
+
+<!-- ========== 8. COMPARE ========== -->
+<div id="sec-compare" class="demo-section">
+  <div class="section-title">竞品功能对比</div>
+  <div class="section-desc">与头部竞品的功能覆盖对比。</div>
+
+  <div class="card" style="overflow-x:auto;">
+    <table class="compare-table">
+      <tr>
+        <th>功能维度</th>
+        <th>星运指南<br/>(我们)</th>
+        <th>测测星座</th>
+        <th>准了星座</th>
+        <th>星座不求人</th>
+      </tr>
+      <tr><td style="text-align:left;">运势算法深度</td><td class="highlight">★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td><td>★★☆☆☆</td></tr>
+      <tr><td style="text-align:left;">星盘可视化</td><td class="highlight">★★★★★</td><td>★★☆☆☆</td><td>★★★★☆</td><td>★☆☆☆☆</td></tr>
+      <tr><td style="text-align:left;">文案质量</td><td>★★★★☆</td><td>★★★☆☆</td><td class="highlight">★★★★☆</td><td>★★☆☆☆</td></tr>
+      <tr><td style="text-align:left;">塔罗占卜</td><td>★★★★☆</td><td class="highlight">★★★★★</td><td>★★★☆☆</td><td>★★★☆☆</td></tr>
+      <tr><td style="text-align:left;">社交/社区</td><td style="color:#ef4444;">★☆☆☆☆</td><td class="highlight">★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+      <tr><td style="text-align:left;">留存设计</td><td style="color:#ef4444;">★☆☆☆☆</td><td>★★★★☆</td><td>★★★☆☆</td><td class="highlight">★★★★★</td></tr>
+      <tr><td style="text-align:left;">商业化</td><td style="color:#ef4444;">★☆☆☆☆</td><td class="highlight">★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+      <tr><td style="text-align:left;">裂变传播</td><td>★★☆☆☆</td><td>★★★★☆</td><td>★★★☆☆</td><td class="highlight">★★★★★</td></tr>
+      <tr style="background:var(--accent-light);"><td style="text-align:left; font-weight:700;">总分</td><td style="font-weight:700;">26/40</td><td style="font-weight:700;">33/40</td><td style="font-weight:700;">29/40</td><td style="font-weight:700;">31/40</td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🎯 差距分析和行动建议</div>
+    <div style="font-size:12px; color:var(--text-secondary); line-height:1.8;">
+      <strong>我们的优势（保持并放大）：</strong>星盘专业度 + 运势算法深度 —— 竞品中无人能及<br><br>
+      <strong style="color:#ef4444;">最大短板（P0 必须补）：</strong><br>
+      • 社交功能 0分 → 加 onShareAppMessage + 分享带小程序码<br>
+      • 留存设计 1分 → 加每日签到 + 运势日历<br>
+      • 商业化 0分 → 加激励视频广告（3个广告位已设计）<br><br>
+      <strong style="color:#f59e0b;">补齐短板后预期得分：34/40</strong>（超越星座不求人，接近测测星座）
+    </div>
+  </div>
+</div>
+
+<!-- DARK MODE TOGGLE -->
+<button class="theme-toggle" onclick="toggleTheme()" title="切换暗色模式">🌙</button>
+
+<script>
+  // Section navigation
+  function showSection(id) {
+    document.querySelectorAll('.demo-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Dark mode toggle
+  let isDark = false;
+  function toggleTheme() {
+    isDark = !isDark;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+    document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+  }
+
+  // Horoscope demo: skeleton ↔ loaded
+  let horoscopeLoaded = false;
+  function toggleHoroscopeDemo() {
+    horoscopeLoaded = !horoscopeLoaded;
+    const container = document.getElementById('horoscope-demo');
+    if (horoscopeLoaded) {
+      container.innerHTML = `
+        <div class="starfield" id="starfield-bg"></div>
+        <div style="padding:16px; margin-top:-60px; position:relative;">
+          <div style="text-align:center; margin-bottom:8px; display:flex; justify-content:space-between; padding:0 8px;">
+            <div style="background:rgba(255,255,255,0.9); padding:6px 16px; border-radius:20px; font-size:13px; color:#2d1040;">♌ 狮子座</div>
+            <div style="display:flex; gap:8px;">
+              <div style="width:32px; height:32px; border-radius:50%; background:rgba(244,114,182,0.25); display:flex; align-items:center; justify-content:center;">♡</div>
+              <div style="width:32px; height:32px; border-radius:50%; background:rgba(244,114,182,0.25); display:flex; align-items:center; justify-content:center;">↗</div>
+            </div>
+          </div>
+          <div style="text-align:center; margin:8px 0;">
+            <div style="font-size:13px; color:var(--text-secondary);">2026年6月7日 周六</div>
+            <div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">
+              <span class="tag" style="background:var(--gradient); color:#fff;">今天</span>
+              <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">昨天</span>
+              <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">明天</span>
+              <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">本周</span>
+              <span class="tag" style="background:var(--accent-light); color:var(--text-secondary);">本月</span>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:14px; font-weight:600;">运势概览</span>
+              <span style="font-size:12px; color:var(--accent);">今日运势</span>
+            </div>
+            ${[
+              {icon:'⭐',label:'综合',value:92,color:'#f472b6'},
+              {icon:'❤️',label:'感情',value:88,color:'#f43f5e'},
+              {icon:'💼',label:'事业',value:85,color:'#3498db'},
+              {icon:'💰',label:'财运',value:78,color:'#f39c12'},
+              {icon:'💪',label:'健康',value:90,color:'#2ecc71'},
+            ].map(i => `
+              <div style="display:flex; align-items:center; gap:8px; margin:8px 0;">
+                <span style="font-size:16px;">${i.icon}</span>
+                <span style="font-size:12px; width:28px;">${i.label}</span>
+                <div class="score-bar"><div class="score-fill" style="width:${i.value}%; background:${i.color};"></div></div>
+                <span style="font-size:12px; font-weight:600; color:${i.color}; width:24px; text-align:right;">${i.value}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card">
+            <div style="font-size:14px; font-weight:600; margin-bottom:8px;">💫 综合运势</div>
+            <div style="font-size:13px; color:var(--text-secondary); line-height:1.8;">
+              今天太阳与木星形成和谐三分相 🌟，整体运势走高。适合推进重要计划和主动社交。下午时段财运有小幅提升，注意把握投资时机 ✨
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; padding:8px 0;">
+            <div style="flex:1; text-align:center; background:var(--accent-light); border-radius:10px; padding:10px;">
+              <div style="font-size:11px; color:var(--text-secondary);">幸运颜色</div>
+              <div style="font-size:13px; font-weight:600; color:var(--accent);">金色</div>
+            </div>
+            <div style="flex:1; text-align:center; background:var(--accent-light); border-radius:10px; padding:10px;">
+              <div style="font-size:11px; color:var(--text-secondary);">幸运数字</div>
+              <div style="font-size:13px; font-weight:600; color:var(--accent);">7</div>
+            </div>
+            <div style="flex:1; text-align:center; background:var(--accent-light); border-radius:10px; padding:10px;">
+              <div style="font-size:11px; color:var(--text-secondary);">速配星座</div>
+              <div style="font-size:13px; font-weight:600; color:var(--accent);">射手座</div>
+            </div>
+          </div>
+        </div>`;
+      initStars();
+    } else {
+      container.innerHTML = `
+        <div class="starfield" id="starfield-bg"></div>
+        <div style="padding:16px; margin-top:-60px; position:relative;">
+          <div class="skeleton skeleton-chart"></div>
+          <div class="skeleton skeleton-date"></div>
+          <div class="skeleton-tabs">
+            <div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div><div class="skeleton skeleton-tab"></div>
+          </div>
+          ${Array(5).fill(0).map(() => `<div class="skeleton-score-row"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-bar"></div><div class="skeleton skeleton-num"></div></div>`).join('')}
+          <div class="card" style="margin-top:12px;">
+            <div class="skeleton skeleton-text" style="width:40%;"></div>
+            <div class="skeleton skeleton-text"></div>
+            <div class="skeleton skeleton-text" style="width:70%;"></div>
+          </div>
+        </div>`;
+      initStars();
+    }
+  }
+
+  // Initialize starfield
+  function initStars() {
+    const bg = document.getElementById('starfield-bg');
+    if (!bg) return;
+    bg.querySelectorAll('.star').forEach(s => s.remove());
+    for (let i = 0; i < 40; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+      bg.appendChild(star);
+    }
+  }
+
+  // Initial setup
+  initStars();
+  toggleHoroscopeDemo();
+
+  // ===== Calendar Demo =====
+  const calScores = {1:72,2:65,3:80,4:88,5:92,6:78,7:85,8:90,9:68,10:75,11:82,12:70,13:88,14:76,15:85,16:92,17:80,18:65,19:78,20:88,21:70,22:82,23:90,24:75,25:68,26:85,27:92,28:80,29:72,30:88};
+  let calSelectedDay = null;
+
+  function renderCalendar() {
+    const container = document.getElementById('calendar-container');
+    if (!container) return;
+    const weekdays = ['日','一','二','三','四','五','六'];
+    const today = 7; // June 7 = today for demo
+    const daysInMonth = 30;
+
+    let html = `<div class="cal-header">
+      <div class="month-title">2026年6月</div>
+      <div class="cal-nav"><button>&lt;</button><button>&gt;</button></div>
+    </div>`;
+    html += `<div class="cal-weekdays">${weekdays.map(w=>`<div class="cal-weekday">${w}</div>`).join('')}</div>`;
+    html += `<div class="cal-days">`;
+
+    // Pad: June 2026 starts on Monday (index 1)
+    for (let i = 0; i < 1; i++) html += `<div class="cal-day" style="opacity:0;"></div>`;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const isToday = d === today;
+      const isSelected = d === calSelectedDay;
+      const score = calScores[d];
+      const isPast = d < today;
+      const isFuture = d > today;
+      let dotColor = '#d1d5db';
+      if (score >= 80) dotColor = '#22c55e';
+      else if (score >= 60) dotColor = '#eab308';
+      else if (score < 60) dotColor = '#ef4444';
+
+      let classes = 'cal-day';
+      if (isToday) classes += ' today';
+      if (isSelected && !isToday) classes += ' selected';
+      if (isFuture) classes += ' cal-future';
+
+      html += `<div class="${classes}" onclick="selectCalDay(${d})">
+        <div>${d}</div>
+        ${isPast || isToday ? `<div class="score-text">${score}</div>` : ''}
+      </div>`;
+    }
+    html += `</div>`;
+    html += `<div class="cal-legend" style="margin-top:12px;">
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#22c55e;"></div>≥80</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#eab308;"></div>60-79</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#ef4444;"></div>&lt;60</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:#d1d5db;"></div>未生成</div>
+    </div>`;
+    container.innerHTML = html;
+  }
+
+  function selectCalDay(day) {
+    calSelectedDay = calSelectedDay === day ? null : day;
+    renderCalendar();
+    const detailCard = document.getElementById('cal-detail-card');
+    if (calSelectedDay && calScores[calSelectedDay]) {
+      detailCard.style.display = 'block';
+      detailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      detailCard.style.display = 'none';
+    }
+  }
+
+  renderCalendar();
+</script>
+</body>
+</html>

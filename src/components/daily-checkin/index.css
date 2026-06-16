@@ -1,0 +1,240 @@
+.checkin-card {
+  padding: 20px 16px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  border: 1px solid rgba(236,72,153,0.12);
+}
+
+.checkin-header {
+  margin-bottom: 12px;
+}
+
+.checkin-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.checkin-streak-text {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* 本周签到格 */
+.checkin-week {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.checkin-day {
+  width: 40px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fce7f3;
+  color: #6b7280;
+  font-size: 11px;
+  gap: 2px;
+}
+
+.checkin-day.today {
+  border: 2px solid #ec4899;
+  background: #fff;
+  color: #ec4899;
+  font-weight: 600;
+}
+
+.checkin-day.today:not(.past) {
+  cursor: pointer;
+}
+
+.checkin-day-label {
+  font-size: 10px;
+}
+
+.checkin-day-icon {
+  font-size: 14px;
+}
+
+/* 签到按钮 */
+.checkin-btn-wrap {
+  text-align: center;
+  margin: 8px 0 12px;
+}
+
+.checkin-btn {
+  display: inline-block;
+  padding: 10px 48px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checkin-done-text {
+  text-align: center;
+  font-size: 13px;
+  color: #ec4899;
+  padding: 10px;
+  background: #fce7f3;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+/* 奖励 */
+.checkin-rewards {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f3e8ff;
+}
+
+.checkin-rewards-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.checkin-rewards-list {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.checkin-reward-item {
+  flex: 1;
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 10px;
+  background: #f9fafb;
+  opacity: 0.5;
+}
+
+.checkin-reward-item.unlocked {
+  opacity: 1;
+  background: #fce7f3;
+}
+
+.checkin-reward-icon {
+  font-size: 20px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.checkin-reward-day {
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.checkin-reward-hint {
+  font-size: 12px;
+  color: #374151;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(139, 92, 246, 0.08));
+  line-height: 1.5;
+}
+
+.checkin-reward-name {
+  color: #ec4899;
+  font-weight: 600;
+}
+
+/* ===== Compact 模式 ===== */
+.checkin-compact {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 12px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  border: 1px solid rgba(236,72,153,0.12);
+}
+
+.checkin-compact-icon {
+  font-size: 20px;
+}
+
+.checkin-compact-info {
+  flex: 1;
+}
+
+.checkin-compact-title {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+
+.checkin-compact-streak {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.checkin-compact-btn {
+  padding: 5px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.checkin-compact-done {
+  font-size: 16px;
+  color: #ec4899;
+}
+
+/* 暗色模式 */
+.dark .checkin-title,
+.dark .checkin-compact-title {
+  color: #f3e8ff;
+}
+
+.dark .checkin-streak-text,
+.dark .checkin-compact-streak {
+  color: #a78bbd;
+}
+
+.dark .checkin-day {
+  background: #2d1840;
+  color: #a78bbd;
+}
+
+.dark .checkin-day.today {
+  background: #3d1f4e;
+  border-color: #f472b6;
+  color: #f472b6;
+}
+
+.dark .checkin-rewards {
+  border-top-color: rgba(236, 72, 153, 0.15);
+}
+
+.dark .checkin-reward-item {
+  background: #2d1840;
+}
+
+.dark .checkin-reward-item.unlocked {
+  background: #3d1f4e;
+}
+
+.dark .checkin-reward-hint {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1));
+  color: #f3e8ff;
+}
+
+.dark .checkin-compact {
+  background: linear-gradient(135deg, rgba(61, 31, 78, 0.4), rgba(45, 24, 64, 0.4));
+}
+
+.dark .checkin-done-text {
+  background: #3d1f4e;
+  color: #f472b6;
+}

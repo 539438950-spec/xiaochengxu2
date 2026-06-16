@@ -1,0 +1,557 @@
+.horoscope-detail {
+  position: relative;
+  min-height: 100vh;
+  color: #5f2944;
+}
+
+.detail-shell .page-shell__hero {
+  display: none !important;
+}
+
+.detail-shell .page-shell__body {
+  gap: 18rpx;
+}
+
+.detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  align-self: flex-start;
+  min-height: 66rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2rpx solid rgba(236, 72, 153, 0.14);
+  color: #be185d;
+  font-size: 22rpx;
+  font-weight: 900;
+  box-shadow: 0 10rpx 22rpx rgba(190, 24, 93, 0.06);
+}
+
+.detail-hero-card,
+.fortune-focus,
+.story-layout__lead,
+.story-layout__card,
+.detail-dossier__block,
+.detail-facts__item {
+  border-radius: 30rpx;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.96), transparent 30%),
+    linear-gradient(180deg, rgba(255, 252, 253, 0.98), rgba(255, 243, 248, 0.94));
+  border: 2rpx solid rgba(236, 72, 153, 0.1);
+  box-shadow: 0 16rpx 34rpx rgba(190, 24, 93, 0.06);
+}
+
+.detail-hero-card {
+  padding: 22rpx;
+}
+
+.detail-hero-card__main {
+  padding-bottom: 18rpx;
+  border-bottom: 2rpx solid rgba(236, 72, 153, 0.08);
+}
+
+.detail-hero-card__top {
+  display: grid;
+  grid-template-columns: 112rpx minmax(0, 1fr) 128rpx;
+  align-items: start;
+  gap: 16rpx;
+}
+
+.detail-hero-card__icon {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 30rpx;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.96), transparent 34%),
+    linear-gradient(180deg, rgba(255, 250, 252, 1), rgba(255, 239, 246, 0.94));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-hero-card__cartoon,
+.detail-hero-card__symbol,
+.detail-hero-card__eyebrow,
+.detail-hero-card__title,
+.detail-hero-card__subtitle,
+.detail-hero-card__summary,
+.detail-hero-card__score-label,
+.detail-hero-card__score-value,
+.detail-hero-card__fact-label,
+.detail-hero-card__fact-value,
+.fortune-tab__label,
+.fortune-tab__value,
+.fortune-focus__eyebrow,
+.fortune-focus__title,
+.fortune-focus__headline-text,
+.fortune-focus__text,
+.story-layout__lead-title,
+.story-layout__lead-text,
+.story-layout__card-title,
+.story-layout__card-text,
+.detail-dossier__title,
+.detail-dossier__text,
+.detail-facts__label,
+.detail-facts__value {
+  display: block;
+}
+
+.detail-hero-card__cartoon {
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.detail-hero-card__symbol {
+  margin-top: 10rpx;
+  font-size: 42rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.detail-hero-card__body {
+  min-width: 0;
+}
+
+.detail-hero-card__eyebrow {
+  color: #c7598f;
+  font-size: 18rpx;
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: 2rpx;
+}
+
+.detail-hero-card__title {
+  margin-top: 8rpx;
+  color: #5a2340;
+  font-size: 38rpx;
+  line-height: 1.18;
+  font-weight: 900;
+}
+
+.detail-hero-card__subtitle {
+  margin-top: 6rpx;
+  color: #8d6277;
+  font-size: 22rpx;
+  line-height: 1.48;
+}
+
+.detail-hero-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 16rpx;
+}
+
+.detail-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42rpx;
+  padding: 0 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 241, 246, 0.92);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+  color: #8d6277;
+  font-size: 18rpx;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.detail-chip--solid {
+  color: #fff;
+  border-color: transparent;
+}
+
+.detail-hero-card__score {
+  min-width: 128rpx;
+  padding: 16rpx 14rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 249, 252, 0.95);
+  border: 2rpx solid rgba(236, 72, 153, 0.1);
+  text-align: center;
+}
+
+.detail-hero-card__score-label {
+  color: #a16d84;
+  font-size: 16rpx;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.detail-hero-card__score-value {
+  margin-top: 8rpx;
+  color: #be185d;
+  font-size: 34rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.detail-hero-card__summary {
+  margin-top: 16rpx;
+  color: #6b3652;
+  font-size: 22rpx;
+  line-height: 1.72;
+}
+
+.detail-hero-card__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.detail-hero-card__fact {
+  min-width: 0;
+  padding: 16rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 249, 251, 0.94);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+}
+
+.detail-hero-card__fact-label {
+  color: #a16d84;
+  font-size: 16rpx;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.detail-hero-card__fact-value {
+  margin-top: 8rpx;
+  color: #5a2340;
+  font-size: 22rpx;
+  line-height: 1.45;
+  font-weight: 900;
+  word-break: break-all;
+}
+
+.detail-periods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10rpx;
+  padding: 6rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 249, 252, 0.94);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+}
+
+.detail-periods__item {
+  min-height: 64rpx;
+  border-radius: 999rpx;
+  color: #8d6277;
+  font-size: 21rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-weight: 900;
+}
+
+.detail-periods__item.is-active {
+  background: linear-gradient(135deg, #f26aa3, #f793b8);
+  color: #fff;
+  box-shadow: 0 10rpx 20rpx rgba(244, 114, 182, 0.18);
+}
+
+.fortune-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8rpx;
+  padding: 8rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 248, 251, 0.92);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+}
+
+.fortune-tab {
+  min-width: 0;
+  min-height: 104rpx;
+  padding: 12rpx 6rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 242, 247, 0.9);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  text-align: center;
+}
+
+.fortune-tab__icon {
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 14rpx;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fortune-tab--active .fortune-tab__icon {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.fortune-tab__label {
+  color: #8d6277;
+  font-size: 17rpx;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.fortune-tab__value {
+  color: #5a2340;
+  font-size: 20rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.fortune-tab--active .fortune-tab__label,
+.fortune-tab--active .fortune-tab__value {
+  color: #fff;
+}
+
+.fortune-focus {
+  margin-top: 18rpx;
+  padding: 22rpx;
+}
+
+.fortune-focus--animated {
+  animation: fortune-focus-fade 220ms ease;
+}
+
+.fortune-focus__topline {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.fortune-focus__icon {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fortune-focus__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.fortune-focus__eyebrow {
+  font-size: 18rpx;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.fortune-focus__title {
+  margin-top: 6rpx;
+  color: #5a2340;
+  font-size: 28rpx;
+  line-height: 1.4;
+  font-weight: 900;
+}
+
+.fortune-focus__score {
+  min-width: 92rpx;
+  padding: 14rpx 12rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+  text-align: center;
+}
+
+.fortune-focus__score-value {
+  color: #5a2340;
+  font-size: 30rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.fortune-focus__headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 16rpx;
+}
+
+.fortune-focus__headline-tag,
+.fortune-focus__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40rpx;
+  padding: 0 14rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(236, 72, 153, 0.08);
+  font-size: 18rpx;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.fortune-focus__headline-text {
+  color: #8d6277;
+  font-size: 20rpx;
+  line-height: 1.55;
+}
+
+.fortune-focus__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.fortune-focus__tag {
+  background: rgba(255, 242, 247, 0.9);
+  color: #8d6277;
+}
+
+.fortune-focus__text {
+  margin-top: 16rpx;
+  color: #6b3652;
+  font-size: 23rpx;
+  line-height: 1.76;
+}
+
+.story-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.story-layout__lead,
+.story-layout__card {
+  padding: 20rpx;
+}
+
+.story-layout__lead-title,
+.story-layout__card-title {
+  color: #5a2340;
+  font-size: 24rpx;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.story-layout__lead-text,
+.story-layout__card-text {
+  margin-top: 10rpx;
+  color: #6b3652;
+  font-size: 22rpx;
+  line-height: 1.72;
+}
+
+.story-layout__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.detail-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.detail-dossier__block {
+  padding: 20rpx;
+}
+
+.detail-dossier__title {
+  color: #5a2340;
+  font-size: 24rpx;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.detail-dossier__text {
+  margin-top: 10rpx;
+  color: #6b3652;
+  font-size: 21rpx;
+  line-height: 1.72;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.detail-facts__item {
+  min-width: 0;
+  min-height: 102rpx;
+  padding: 18rpx 16rpx;
+}
+
+.detail-facts__label {
+  color: #a16d84;
+  font-size: 17rpx;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.detail-facts__value {
+  margin-top: 8rpx;
+  color: #5a2340;
+  font-size: 24rpx;
+  line-height: 1.48;
+  font-weight: 900;
+  word-break: break-all;
+}
+
+@keyframes fortune-focus-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .detail-hero-card__top {
+    grid-template-columns: 92rpx minmax(0, 1fr);
+  }
+
+  .detail-hero-card__score {
+    grid-column: span 2;
+    width: 100%;
+  }
+
+  .detail-hero-card__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-layout__grid,
+  .detail-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fortune-tabs {
+    gap: 6rpx;
+    padding: 6rpx;
+  }
+
+  .fortune-tab {
+    min-height: 96rpx;
+    padding: 10rpx 4rpx;
+  }
+
+  .fortune-tab__label {
+    font-size: 16rpx;
+  }
+
+  .fortune-tab__value {
+    font-size: 18rpx;
+  }
+}

@@ -1,0 +1,247 @@
+.astrolabe-page {
+  min-height: 100vh;
+  padding: 28px 20px 120px;
+  position: relative;
+  color: #55213f;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 0, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+}
+
+.astrolabe-page .page-header,
+.events-page .page-header,
+.learn-page .page-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+  padding: 22px 18px;
+  border-radius: 28px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 18px 42px rgba(190, 24, 93, 0.12);
+}
+
+.astrolabe-page .page-header__title,
+.events-page .page-header__title,
+.learn-page .page-header__title {
+  display: block;
+  margin-bottom: 8px;
+  color: #55213f;
+  font-size: 34px;
+  line-height: 1.16;
+  font-weight: 900;
+}
+
+.astrolabe-page .page-header__subtitle,
+.events-page .page-header__subtitle,
+.learn-page .page-header__subtitle {
+  display: block;
+  color: #8b5a73;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.no-profile {
+  padding: 80px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.no-profile__icon {
+  display: block;
+  margin-bottom: 22px;
+  color: #be185d;
+  font-size: 72px;
+}
+
+.no-profile__title {
+  display: block;
+  margin-bottom: 10px;
+  color: #55213f;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.no-profile__desc {
+  display: block;
+  margin-bottom: 28px;
+  color: #8b5a73;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.no-profile__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 12px 24px rgba(244, 114, 182, 0.22);
+}
+
+.wheel-container {
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(236, 72, 153, 0.14);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.astro-wheel-canvas {
+  width: 600rpx;
+  height: 600rpx;
+  max-width: 80vw;
+  max-height: 80vw;
+  display: block;
+}
+
+.info-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.astrolabe-page .card-section {
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.astrolabe-page .card-title {
+  display: block;
+  margin-bottom: 14px;
+  color: #55213f;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.ascendant-info {
+  text-align: center;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 240, 247, 0.74);
+  border: 1px solid rgba(236, 72, 153, 0.12);
+}
+
+.ascendant-info__value {
+  display: block;
+  margin-bottom: 8px;
+  color: #be185d;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.ascendant-info__desc {
+  display: block;
+  color: #8b5a73;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.planet-detail,
+.aspect-item,
+.current-planet {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.12);
+}
+
+.planet-detail:last-child,
+.aspect-item:last-child,
+.current-planet:last-child {
+  border-bottom: none;
+}
+
+.planet-detail {
+  flex-direction: column;
+}
+
+.planet-detail__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planet-detail__name,
+.aspect-item__planets,
+.current-planet__name {
+  color: #55213f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.planet-detail__position,
+.aspect-item__type,
+.current-planet__sign {
+  color: #be185d;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.planet-detail__house,
+.planet-detail__retro,
+.current-planet__retro {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.planet-detail__house {
+  color: #be185d;
+  background: #fff0f7;
+}
+
+.planet-detail__retro,
+.current-planet__retro {
+  color: #ef4444;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.aspect-item__angle {
+  color: #8b5a73;
+  font-size: 13px;
+}
+
+.empty-aspects {
+  padding: 34px;
+  color: #8b5a73;
+  text-align: center;
+}
+
+@media screen and (max-width: 430px) {
+  .astrolabe-page {
+    padding: 20px 14px 110px;
+  }
+
+  .astrolabe-page .page-header__title {
+    font-size: 30px;
+  }
+
+  .aspect-item,
+  .current-planet,
+  .planet-detail__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

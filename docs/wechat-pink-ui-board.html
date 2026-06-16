@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浅粉占星小程序 UI 画板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f7f1f4;
+      color: #4e2438;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .board {
+      padding: 28px;
+    }
+    .board-head {
+      max-width: 1180px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .board-title {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .board-sub {
+      margin: 0;
+      color: #8d6075;
+      font-size: 15px;
+    }
+    .phones {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 375px);
+      gap: 22px;
+      align-items: start;
+      overflow-x: auto;
+      padding-bottom: 18px;
+    }
+    .phone {
+      width: 375px;
+      min-height: 812px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff9fb 0%, #fdeef5 54%, #fbe4ef 100%);
+      box-shadow: 0 22px 48px rgba(86, 41, 59, .16);
+      border: 1px solid rgba(255,255,255,.8);
+      position: relative;
+    }
+    .status {
+      height: 34px;
+      padding: 10px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #7b465f;
+      font-weight: 700;
+    }
+    .page {
+      padding: 14px 16px 86px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .nav-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid #f2cdda;
+      color: #be3f77;
+      font-size: 16px;
+    }
+    .hero {
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #f2cdda;
+      box-shadow: 0 8px 20px rgba(190,63,119,.08);
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff1f6;
+      color: #be3f77;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.22;
+    }
+    .hero p {
+      margin: 0;
+      color: #80586b;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      padding: 7px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid #f2d5df;
+      margin-bottom: 14px;
+    }
+    .seg span {
+      min-height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #8d6075;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .seg .on {
+      color: white;
+      background: #df5d94;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .card {
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #f2cdda;
+      box-shadow: 0 8px 18px rgba(190,63,119,.07);
+      padding: 14px;
+    }
+    .sign-card {
+      min-height: 142px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sign-symbol {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #be3f77;
+      background: #fff1f6;
+      border: 1px solid #f2cdda;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+    .name {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .meta {
+      display: block;
+      color: #8d6075;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .score {
+      margin-top: 12px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f7dce7;
+      overflow: hidden;
+    }
+    .score i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #df5d94, #f0a35d);
+    }
+    .detail-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .big-sign {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: #fff1f6;
+      border: 1px solid #f2cdda;
+      color: #be3f77;
+      font-size: 48px;
+      flex: none;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 12px 0 14px;
+    }
+    .mini-stat {
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #f2cdda;
+      text-align: center;
+    }
+    .mini-stat b {
+      display: block;
+      font-size: 19px;
+      color: #be3f77;
+    }
+    .mini-stat span {
+      font-size: 11px;
+      color: #8d6075;
+    }
+    .section-title {
+      margin: 16px 0 9px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .read-card {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #634154;
+    }
+    .pair-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .picker {
+      min-height: 126px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .heart {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #df5d94;
+      color: #fff;
+      font-size: 19px;
+    }
+    .ring {
+      width: 132px;
+      height: 132px;
+      margin: 4px auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(#df5d94 0 82%, #f5dce6 82% 100%);
+      position: relative;
+    }
+    .ring::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .ring b {
+      position: relative;
+      z-index: 1;
+      font-size: 34px;
+      color: #be3f77;
+    }
+    .tarot-tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .deck {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 0 16px;
+    }
+    .tarot-card {
+      width: 74px;
+      height: 112px;
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg, #fff7fa, #f6dce8);
+      border: 1px solid #eebfd0;
+      display: grid;
+      place-items: center;
+      color: #be3f77;
+      font-size: 24px;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.55);
+    }
+    .primary {
+      height: 44px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #df5d94;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: #df5d94;
+      color: white;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .menu {
+      display: grid;
+      gap: 10px;
+    }
+    .menu-item {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 16px;
+      padding: 0 14px;
+      background: #fff;
+      border: 1px solid #f2cdda;
+      color: #5c394c;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 66px;
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid #f2cdda;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-top: 8px;
+    }
+    .bottom span {
+      text-align: center;
+      color: #a2768b;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bottom b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 2px;
+      color: #a2768b;
+    }
+    .bottom .active,
+    .bottom .active b {
+      color: #df5d94;
+    }
+    @media (max-width: 760px) {
+      .board { padding: 18px 12px; }
+      .board-head { display: block; }
+      .phones { grid-template-columns: repeat(5, 375px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-head">
+      <div>
+        <h1 class="board-title">浅粉占星小程序 UI 画板</h1>
+        <p class="board-sub">微信端优先：少毛玻璃、少大阴影、卡片更克制，保留专业占星感。</p>
+      </div>
+      <p class="board-sub">版本 A · 首页以外页面</p>
+    </header>
+
+    <section class="phones">
+      <article class="phone">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="page">
+          <div class="nav"><span class="nav-title">十二星座</span><span class="icon-btn">⌕</span></div>
+          <div class="hero">
+            <span class="eyebrow">ASTRO GUIDE</span>
+            <h2>今天从星座能量开始</h2>
+            <p>按元素、强弱与关键词快速浏览，不做复杂装饰，重点突出可点选入口。</p>
+          </div>
+          <div class="seg"><span class="on">全部</span><span>火象</span><span>土象</span><span>风水</span></div>
+          <div class="grid2">
+            <div class="card sign-card"><div class="sign-symbol">♈</div><span class="name">白羊座</span><span class="meta">行动 · 直觉 · 开始</span><div class="score"><i style="width:82%"></i></div></div>
+            <div class="card sign-card"><div class="sign-symbol">♉</div><span class="name">金牛座</span><span class="meta">稳定 · 审美 · 资源</span><div class="score"><i style="width:74%"></i></div></div>
+            <div class="card sign-card"><div class="sign-symbol">♊</div><span class="name">双子座</span><span class="meta">沟通 · 信息 · 变化</span><div class="score"><i style="width:88%"></i></div></div>
+            <div class="card sign-card"><div class="sign-symbol">♋</div><span class="name">巨蟹座</span><span class="meta">情绪 · 家庭 · 安全感</span><div class="score"><i style="width:70%"></i></div></div>
+            <div class="card sign-card"><div class="sign-symbol">♌</div><span class="name">狮子座</span><span class="meta">表达 · 舞台 · 自信</span><div class="score"><i style="width:79%"></i></div></div>
+            <div class="card sign-card"><div class="sign-symbol">♍</div><span class="name">处女座</span><span class="meta">秩序 · 细节 · 修正</span><div class="score"><i style="width:76%"></i></div></div>
+          </div>
+        </div>
+        <div class="bottom"><span><b>✦</b>运势</span><span class="active"><b>☉</b>星座</span><span><b>♡</b>配对</span><span><b>✧</b>塔罗</span><span><b>◌</b>我的</span></div>
+      </article>
+
+      <article class="phone">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="page">
+          <div class="nav"><span class="icon-btn">‹</span><span class="nav-title">白羊座</span><span class="icon-btn">☆</span></div>
+          <div class="hero">
+            <div class="detail-top">
+              <div class="big-sign">♈</div>
+              <div><span class="eyebrow">火象 · 开创</span><h2>白羊座今日能量</h2><p>适合启动、表达和快速决策，但注意节奏不要过冲。</p></div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="mini-stat"><b>86</b><span>综合</span></div>
+            <div class="mini-stat"><b>91</b><span>行动</span></div>
+            <div class="mini-stat"><b>72</b><span>关系</span></div>
+          </div>
+          <div class="seg"><span class="on">今日</span><span>感情</span><span>事业</span><span>财运</span></div>
+          <div class="section-title">今日解读</div>
+          <div class="card read-card">月亮触发了白羊座的行动欲，适合把拖延的事项推进到下一步。沟通上要直接但保留余地，关系议题不适合用输赢判断。</div>
+          <div class="section-title">星座画像</div>
+          <div class="grid2">
+            <div class="mini-stat"><b>火星</b><span>守护星</span></div>
+            <div class="mini-stat"><b>红色</b><span>幸运色</span></div>
+            <div class="mini-stat"><b>狮子</b><span>合拍</span></div>
+            <div class="mini-stat"><b>天秤</b><span>提醒</span></div>
+          </div>
+        </div>
+        <div class="bottom"><span><b>✦</b>运势</span><span class="active"><b>☉</b>星座</span><span><b>♡</b>配对</span><span><b>✧</b>塔罗</span><span><b>◌</b>我的</span></div>
+      </article>
+
+      <article class="phone">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="page">
+          <div class="nav"><span class="nav-title">星座配对</span><span class="icon-btn">↗</span></div>
+          <div class="pair-box">
+            <div class="card picker"><div class="sign-symbol">♍</div><span class="name">处女座</span><span class="meta">我的星座</span></div>
+            <div class="heart">♡</div>
+            <div class="card picker"><div class="sign-symbol">♓</div><span class="name">双鱼座</span><span class="meta">对方星座</span></div>
+          </div>
+          <div class="hero">
+            <div class="ring"><b>82</b></div>
+            <h2 style="text-align:center">互补型吸引</h2>
+            <p style="text-align:center">理性与感受互相补位，关键在于沟通节奏和安全感表达。</p>
+          </div>
+          <div class="seg"><span class="on">总览</span><span>感情</span><span>沟通</span><span>建议</span></div>
+          <div class="card read-card">这组关系容易出现“一方想确认细节，一方更在意感受”的差异。适合把期待说具体，而不是让对方猜。</div>
+          <div class="section-title">推荐组合</div>
+          <div class="grid2">
+            <div class="mini-stat"><b>♉ 金牛</b><span>稳定加分</span></div>
+            <div class="mini-stat"><b>♑ 摩羯</b><span>目标一致</span></div>
+          </div>
+        </div>
+        <div class="bottom"><span><b>✦</b>运势</span><span><b>☉</b>星座</span><span class="active"><b>♡</b>配对</span><span><b>✧</b>塔罗</span><span><b>◌</b>我的</span></div>
+      </article>
+
+      <article class="phone">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="page">
+          <div class="nav"><span class="nav-title">塔罗灵感</span><span class="icon-btn">↗</span></div>
+          <div class="seg tarot-tabs"><span class="on">抽牌</span><span>牌库</span><span>记录</span></div>
+          <div class="hero">
+            <span class="eyebrow">DAILY CARD</span>
+            <h2>先选择牌阵，再抽牌</h2>
+            <p>界面只保留必要操作，避免解释性文字堆叠。PK 放为次级入口。</p>
+          </div>
+          <div class="seg"><span class="on">单牌</span><span>三牌</span><span>感情</span><span>事业</span></div>
+          <div class="deck"><div class="tarot-card">✦</div><div class="tarot-card">☾</div><div class="tarot-card">✧</div></div>
+          <div class="primary">开始抽牌</div>
+          <div class="card read-card"><b>牌面解读</b><br>抽牌后逐张展示，不在首屏堆满说明。结果区用浅粉底色和清晰文字层级。</div>
+          <div class="section-title">好友 PK</div>
+          <div class="card read-card">作为二级卡片显示：发起、好友应战、结果分享。不要抢占主抽牌流程。</div>
+        </div>
+        <div class="bottom"><span><b>✦</b>运势</span><span><b>☉</b>星座</span><span><b>♡</b>配对</span><span class="active"><b>✧</b>塔罗</span><span><b>◌</b>我的</span></div>
+      </article>
+
+      <article class="phone">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="page">
+          <div class="nav"><span class="nav-title">个人中心</span><span class="icon-btn">⚙</span></div>
+          <div class="hero profile-head">
+            <div class="avatar">陈</div>
+            <div><span class="eyebrow">已同步首页资料</span><h2>陈曦 · 处女座</h2><p>1994.09.03 08:30 · 北京</p></div>
+          </div>
+          <div class="stat-row">
+            <div class="mini-stat"><b>Lv.4</b><span>等级</span></div>
+            <div class="mini-stat"><b>12</b><span>连续</span></div>
+            <div class="mini-stat"><b>86%</b><span>完整度</span></div>
+          </div>
+          <div class="primary">编辑出生资料</div>
+          <div class="menu">
+            <div class="menu-item"><span>我的本命盘</span><b>›</b></div>
+            <div class="menu-item"><span>资料管理</span><b>›</b></div>
+            <div class="menu-item"><span>提醒与订阅</span><b>›</b></div>
+            <div class="menu-item"><span>收藏记录</span><b>›</b></div>
+            <div class="menu-item"><span>隐私设置</span><b>›</b></div>
+          </div>
+        </div>
+        <div class="bottom"><span><b>✦</b>运势</span><span><b>☉</b>星座</span><span><b>♡</b>配对</span><span><b>✧</b>塔罗</span><span class="active"><b>◌</b>我的</span></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

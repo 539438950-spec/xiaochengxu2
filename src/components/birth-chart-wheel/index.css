@@ -1,0 +1,15 @@
+/* 星盘轮组件 — 极简样式，避免任何影响 Canvas 同层渲染的属性 */
+
+.birth-chart-wheel-canvas {
+  display: block;
+  margin: 0 auto;
+  width: 640rpx;
+  height: 640rpx;
+  max-width: 85vw;
+  max-height: 85vw;
+}
+
+.birth-chart-wheel-canvas canvas {
+  display: block;
+  margin: 0 auto;
+}

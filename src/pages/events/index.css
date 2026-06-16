@@ -1,0 +1,262 @@
+.events-page {
+  min-height: 100vh;
+  padding: 28px 20px 120px;
+  position: relative;
+  color: #55213f;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 0, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+}
+
+.events-page .page-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+  padding: 22px 18px;
+  border-radius: 28px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 18px 42px rgba(190, 24, 93, 0.12);
+}
+
+.events-page .page-header__title {
+  display: block;
+  margin-bottom: 8px;
+  color: #55213f;
+  font-size: 34px;
+  line-height: 1.16;
+  font-weight: 900;
+}
+
+.events-page .page-header__subtitle {
+  display: block;
+  color: #8b5a73;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.intro-card,
+.event-card,
+.events-page .card-section {
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.intro-card__title,
+.events-page .card-title,
+.guide-section__title {
+  display: block;
+  margin-bottom: 12px;
+  color: #55213f;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.intro-card__text,
+.event-card__desc,
+.guide-item__desc {
+  display: block;
+  color: #6f3b58;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.event-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.event-card__icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #fff0f7;
+  font-size: 28px;
+}
+
+.event-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-card__name {
+  display: block;
+  margin-bottom: 4px;
+  color: #55213f;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.event-card__date,
+.retrograde-item__sign {
+  display: block;
+  color: #8b5a73;
+  font-size: 13px;
+}
+
+.event-card__intensity {
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #fff0f7;
+  border: 1px solid rgba(236, 72, 153, 0.14);
+}
+
+.event-card__intensity-text {
+  color: #be185d;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.event-card__affected,
+.event-card__impact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.event-card__affected-label {
+  color: #8b5a73;
+  font-size: 13px;
+}
+
+.event-card__affected-tag,
+.impact-tag,
+.planet-today-item__retro {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.event-card__affected-tag {
+  color: #be185d;
+  background: #fff0f7;
+}
+
+.impact-tag {
+  color: #b45309;
+  background: rgba(250, 204, 111, 0.24);
+}
+
+.retrograde-item,
+.planet-today-item,
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(255, 240, 247, 0.74);
+  border: 1px solid rgba(236, 72, 153, 0.12);
+}
+
+.retrograde-item:last-child,
+.guide-item:last-child {
+  margin-bottom: 0;
+}
+
+.retrograde-item__icon,
+.guide-item__icon {
+  flex-shrink: 0;
+  font-size: 24px;
+}
+
+.retrograde-item__info,
+.guide-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.retrograde-item__name,
+.guide-item__title,
+.planet-today-item__name {
+  display: block;
+  color: #55213f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.retrograde-item__name {
+  color: #ef4444;
+}
+
+.events-page .empty-state {
+  padding: 24px;
+  text-align: center;
+}
+
+.events-page .empty-state__text {
+  color: #8b5a73;
+  font-size: 14px;
+}
+
+.planet-today-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.planet-today-item {
+  margin-bottom: 0;
+}
+
+.planet-today-item__sign {
+  color: #be185d;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.planet-today-item__degree {
+  color: #8b5a73;
+  font-size: 13px;
+}
+
+.planet-today-item__retro {
+  color: #ef4444;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.guide-section {
+  margin-top: 12px;
+}
+
+@media screen and (max-width: 430px) {
+  .events-page {
+    padding: 20px 14px 110px;
+  }
+
+  .events-page .page-header__title {
+    font-size: 30px;
+  }
+
+  .event-card__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planet-today-grid {
+    grid-template-columns: 1fr;
+  }
+}

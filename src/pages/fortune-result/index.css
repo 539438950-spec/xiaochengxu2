@@ -1,0 +1,200 @@
+.fortune-result-page {
+  min-height: 100vh;
+  padding: 28px 20px 120px;
+  color: #55213f;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 0, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+}
+
+.fortune-result-header,
+.fortune-score-card,
+.fortune-tip-card,
+.fortune-quote-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 18px 42px rgba(190, 24, 93, 0.12);
+}
+
+.fortune-result-header {
+  padding: 22px 18px;
+  margin-bottom: 14px;
+  border-radius: 28px;
+}
+
+.fortune-result-orb {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  border: 6px solid rgba(255, 255, 255, 0.82);
+}
+
+.fortune-result-kicker {
+  display: inline-flex;
+  padding: 7px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  color: #be185d;
+  background: #fff0f7;
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.fortune-result-title {
+  display: block;
+  margin-bottom: 8px;
+  color: #55213f;
+  font-size: 32px;
+  line-height: 1.16;
+  font-weight: 900;
+}
+
+.fortune-result-subtitle {
+  display: block;
+  color: #8b5a73;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.fortune-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 22px 18px;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.fortune-score-ring {
+  width: 118px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #fff 0 45%, transparent 46%),
+    conic-gradient(#e94f9b 0 99%, #f8d8e7 99% 100%);
+  box-shadow: 0 16px 30px rgba(190, 24, 93, 0.14);
+}
+
+.fortune-score-ring__value {
+  color: #be185d;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.fortune-score-ring__label {
+  margin-top: 4px;
+  color: #8b5a73;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.fortune-score-card__title {
+  display: block;
+  margin-bottom: 6px;
+  color: #55213f;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.fortune-score-card__text,
+.fortune-tip-card__text,
+.fortune-quote-card__text {
+  display: block;
+  color: #6f3b58;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.fortune-tip-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fortune-tip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 24px;
+}
+
+.fortune-tip-card__icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #fff0f7;
+}
+
+.fortune-tip-card__icon--gold {
+  background: rgba(250, 204, 111, 0.24);
+}
+
+.fortune-tip-card__icon--blue {
+  background: rgba(191, 219, 254, 0.46);
+}
+
+.fortune-tip-card__copy {
+  flex: 1;
+}
+
+.fortune-tip-card__title {
+  display: block;
+  margin-bottom: 5px;
+  color: #55213f;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.fortune-quote-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.fortune-result-action {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  box-shadow: 0 14px 28px rgba(244, 114, 182, 0.24);
+}
+
+.fortune-result-action__text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+@media screen and (max-width: 430px) {
+  .fortune-result-page {
+    padding: 20px 14px 110px;
+  }
+
+  .fortune-result-title {
+    font-size: 28px;
+  }
+}

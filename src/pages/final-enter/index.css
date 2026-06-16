@@ -1,0 +1,135 @@
+.final-enter-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 120px;
+  color: #55213f;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 0, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+  overflow: hidden;
+}
+
+.final-enter-bg {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(44px);
+}
+
+.final-enter-bg--one {
+  width: 260px;
+  height: 260px;
+  right: -92px;
+  top: 42px;
+  background: rgba(244, 114, 182, 0.22);
+}
+
+.final-enter-bg--two {
+  width: 220px;
+  height: 220px;
+  left: -96px;
+  bottom: 160px;
+  background: rgba(250, 204, 111, 0.18);
+}
+
+.final-enter-star {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.5;
+  animation: final-enter-float 4s ease-in-out infinite;
+}
+
+.final-enter-star--one {
+  left: 38px;
+  top: 86px;
+}
+
+.final-enter-star--two {
+  right: 42px;
+  bottom: 180px;
+  animation-delay: 0.8s;
+}
+
+.final-enter-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 26px 20px;
+  border-radius: 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 20px 48px rgba(190, 24, 93, 0.14);
+  animation: final-enter-pop 0.72s ease both;
+}
+
+.final-enter-orb {
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  border: 7px solid rgba(255, 255, 255, 0.82);
+}
+
+.final-enter-kicker {
+  display: inline-flex;
+  padding: 7px 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  color: #be185d;
+  background: #fff0f7;
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.final-enter-title {
+  display: block;
+  margin-bottom: 8px;
+  color: #55213f;
+  font-size: 30px;
+  line-height: 1.18;
+  font-weight: 900;
+}
+
+.final-enter-subtitle {
+  display: block;
+  color: #8b5a73;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.final-enter-action {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  box-shadow: 0 14px 28px rgba(244, 114, 182, 0.24);
+}
+
+.final-enter-action__text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+@keyframes final-enter-pop {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes final-enter-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

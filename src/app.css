@@ -1,0 +1,1260 @@
+@import url('weapp-tailwindcss');
+
+page {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 2%, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    radial-gradient(circle at 0% 45%, rgba(250, 204, 111, 0.16), transparent 28%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+  color: #55213f;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 92% 2%, rgba(251, 207, 232, 0.78) 0 16%, transparent 17%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.85); }
+  50% { opacity: 0.75; transform: scale(1.08); }
+}
+
+taro-navigation-bar,
+.taro-navigation {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+:root,
+page,
+root-portal,
+.dark {
+  --background: #fff8fb;
+  --foreground: #55213f;
+  --card: rgba(255, 255, 255, 0.84);
+  --card-foreground: #55213f;
+  --popover: rgba(255, 248, 251, 0.98);
+  --popover-foreground: #55213f;
+  --primary: #e94f9b;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 240, 247, 0.86);
+  --secondary-foreground: #be185d;
+  --muted: rgba(255, 240, 247, 0.84);
+  --muted-foreground: #8b5a73;
+  --accent: rgba(250, 204, 111, 0.24);
+  --accent-foreground: #9d174d;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(236, 72, 153, 0.16);
+  --input: rgba(255, 255, 255, 0.86);
+  --ring: #e94f9b;
+  --sidebar: #fff8fb;
+  --sidebar-foreground: #55213f;
+  --sidebar-primary: #e94f9b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 240, 247, 0.86);
+  --sidebar-accent-foreground: #be185d;
+  --sidebar-border: rgba(236, 72, 153, 0.16);
+  --sidebar-ring: #e94f9b;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-foreground: #55213f;
+  --code: var(--surface);
+  --code-highlight: rgba(236, 72, 153, 0.08);
+  --code-number: #8b5a73;
+  --selection: rgba(244, 114, 182, 0.22);
+  --selection-foreground: #55213f;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-color: initial;
+  --tw-shadow-alpha: 100%;
+  --tw-inset-shadow: 0 0 #0000;
+  --tw-inset-shadow-color: initial;
+  --tw-inset-shadow-alpha: 100%;
+  --tw-ring-color: initial;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-inset-ring-color: initial;
+  --tw-inset-ring-shadow: 0 0 #0000;
+  --tw-ring-inset: initial;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff8fb;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-code: var(--code);
+  --radius-full: 9999px;
+}
+
+page,
+view,
+text,
+button,
+input,
+textarea,
+label,
+scroll-view,
+image {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+input,
+textarea {
+  color: #55213f;
+}
+
+::selection {
+  background-color: var(--selection);
+  color: var(--selection-foreground);
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px 20px 120px;
+  padding: calc(28px + constant(safe-area-inset-top)) 20px calc(120px + constant(safe-area-inset-bottom));
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  color: #55213f;
+  overflow-x: hidden;
+}
+
+.page-shell__glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(42px);
+  opacity: 0.8;
+}
+
+.page-shell__glow--one {
+  width: 260px;
+  height: 260px;
+  top: -56px;
+  right: -88px;
+  background: rgba(244, 114, 182, 0.2);
+}
+
+.page-shell__glow--two {
+  width: 220px;
+  height: 220px;
+  left: -76px;
+  top: 150px;
+  background: rgba(250, 204, 111, 0.16);
+}
+
+.page-shell__hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 22px 18px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 18px 42px rgba(190, 24, 93, 0.12);
+}
+
+.page-shell__hero-copy {
+  flex: 1;
+}
+
+.page-shell__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fff0f7;
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  color: #be185d;
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.page-shell__title {
+  display: block;
+  font-size: 36px;
+  line-height: 1.16;
+  color: #55213f;
+  font-weight: 900;
+  margin-bottom: 8px;
+  max-width: 520px;
+}
+
+.page-shell__subtitle {
+  display: block;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #8b5a73;
+  max-width: 560px;
+}
+
+.page-shell__actions {
+  flex-shrink: 0;
+}
+
+.page-shell__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(236, 72, 153, 0.16);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 36px rgba(190, 24, 93, 0.1);
+}
+
+.section-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-card__copy {
+  flex: 1;
+}
+
+.section-card__title {
+  display: block;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #55213f;
+  font-weight: 900;
+}
+
+.section-card__subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #8b5a73;
+}
+
+.section-card__extra {
+  flex-shrink: 0;
+}
+
+.section-card__content {
+  min-width: 0;
+}
+
+@media screen and (max-width: 430px) {
+  .page-shell {
+    padding: 20px 14px 110px;
+    padding: calc(20px + constant(safe-area-inset-top)) 14px calc(110px + constant(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom));
+  }
+
+  .page-shell__hero {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 20px 16px;
+  }
+
+  .page-shell__badge {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .page-shell__title {
+    font-size: 30px;
+    max-width: 100%;
+  }
+
+  .page-shell__subtitle {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .section-card {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .section-card__header {
+    margin-bottom: 12px;
+  }
+
+  .section-card__title {
+    font-size: 18px;
+  }
+
+  .section-card__subtitle {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .page-shell {
+    padding: 18px 12px 102px;
+    padding: calc(18px + constant(safe-area-inset-top)) 12px calc(102px + constant(safe-area-inset-bottom));
+    padding: calc(18px + env(safe-area-inset-top)) 12px calc(102px + env(safe-area-inset-bottom));
+  }
+
+  .page-shell__title {
+    font-size: 28px;
+    line-height: 1.18;
+  }
+
+  .page-shell__subtitle {
+    font-size: 14px;
+  }
+
+  .section-card {
+    padding: 14px;
+    border-radius: 20px;
+  }
+}
+
+/* 微信小程序兼容收敛层：降低 H5 毛玻璃/光斑效果，保证开发者工具里清晰稳定 */
+page,
+.app {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.96) 0 11%, transparent 12%),
+    radial-gradient(circle at 90% 3%, rgba(251, 207, 232, 0.72) 0 16%, transparent 17%),
+    radial-gradient(circle at 0% 46%, rgba(250, 204, 111, 0.12), transparent 28%),
+    linear-gradient(135deg, #fff8fb 0%, #fdebf4 46%, #fce7f3 100%);
+}
+
+.page-shell {
+  padding: 32rpx 28rpx calc(148rpx + env(safe-area-inset-bottom));
+}
+
+.page-shell__glow {
+  display: none;
+}
+
+.page-shell__hero,
+.section-card {
+  border-radius: 28rpx;
+  background: rgba(255, 252, 253, 0.96);
+  border: 1rpx solid rgba(236, 72, 153, 0.14);
+  box-shadow: 0 12rpx 26rpx rgba(190, 24, 93, 0.07);
+  backdrop-filter: none;
+}
+
+.page-shell__hero {
+  padding: 30rpx 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.page-shell__badge {
+  padding: 10rpx 18rpx;
+  font-size: 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 240, 247, 0.92);
+  border: 1rpx solid rgba(236, 72, 153, 0.16);
+}
+
+.page-shell__title {
+  font-size: 48rpx;
+  line-height: 1.18;
+}
+
+.page-shell__subtitle {
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #8b5a73;
+}
+
+.section-card {
+  padding: 28rpx;
+}
+
+.section-card__title {
+  font-size: 32rpx;
+  color: #55213f;
+}
+
+.section-card__subtitle {
+  font-size: 26rpx;
+  color: #8b5a73;
+}
+
+.page-shell__body {
+  gap: 18rpx;
+}
+
+@media screen and (max-width: 430px) {
+  .page-shell {
+    padding: 28rpx 24rpx calc(144rpx + env(safe-area-inset-bottom));
+  }
+
+  .page-shell__hero {
+    padding: 28rpx 24rpx;
+    margin-bottom: 20rpx;
+  }
+
+  .page-shell__title {
+    font-size: 44rpx;
+  }
+
+  .page-shell__subtitle,
+  .section-card__subtitle {
+    font-size: 25rpx;
+  }
+}
+
+/* WeChat page-shell polish: keep the pink direction, but make the cards more solid in mini program rendering. */
+.page-shell {
+  padding-top: calc(36rpx + env(safe-area-inset-top));
+  padding-right: 24rpx;
+  padding-bottom: calc(156rpx + env(safe-area-inset-bottom));
+  padding-left: 24rpx;
+}
+
+.page-shell__hero {
+  gap: 20rpx;
+  margin-bottom: 22rpx;
+  padding: 32rpx 28rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 251, 253, 0.98);
+  border: 1rpx solid rgba(236, 72, 153, 0.16);
+  box-shadow: 0 14rpx 30rpx rgba(190, 24, 93, 0.08);
+}
+
+.page-shell__badge {
+  padding: 10rpx 18rpx;
+  margin-bottom: 14rpx;
+  font-size: 22rpx;
+  letter-spacing: 0.4rpx;
+}
+
+.page-shell__title {
+  font-size: 46rpx;
+  line-height: 1.2;
+  margin-bottom: 10rpx;
+}
+
+.page-shell__subtitle {
+  font-size: 27rpx;
+  line-height: 1.68;
+}
+
+.page-shell__actions {
+  display: flex;
+  align-items: flex-start;
+}
+
+.page-shell__body {
+  gap: 20rpx;
+}
+
+.section-card {
+  padding: 28rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 252, 253, 0.96);
+  border: 1rpx solid rgba(236, 72, 153, 0.14);
+  box-shadow: 0 12rpx 28rpx rgba(190, 24, 93, 0.07);
+}
+
+.section-card__header {
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.section-card__title {
+  font-size: 31rpx;
+  line-height: 1.42;
+}
+
+.section-card__subtitle {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 430px) {
+  .page-shell__hero {
+    padding: 30rpx 24rpx;
+    border-radius: 30rpx;
+  }
+
+  .page-shell__title {
+    font-size: 42rpx;
+  }
+
+  .section-card {
+    padding: 24rpx;
+    border-radius: 28rpx;
+  }
+}
+
+/* Page-level WeChat polish */
+.signs-shell .page-shell__body,
+.detail-shell .page-shell__body,
+.compatibility-page .page-shell__body,
+.tarot-page .page-shell__body,
+.profile-page .page-shell__body {
+  gap: 18rpx !important;
+}
+
+.signs-page .signs-hero,
+.signs-page .signs-overview,
+.signs-page .signs-summary,
+.signs-page .atlas-card,
+.signs-page .sign-row,
+.compatibility-page .compatibility-overview,
+.compatibility-page .compatibility-inline-note,
+.compatibility-page .compatibility-score,
+.compatibility-page .compatibility-bar,
+.compatibility-page .compatibility-text-block,
+.tarot-page .tarot-overview-card,
+.tarot-page .tarot-mode-note,
+.tarot-page .tarot-inline-note,
+.tarot-page .tarot-reading-guide,
+.tarot-page .tarot-primary-tab,
+.tarot-page .tarot-library-card,
+.profile-page .profile-quick-card,
+.profile-page .profile-list-item,
+.profile-page .profile-setting-item,
+.profile-page .profile-action-card,
+.horoscope-detail .fortune-panel,
+.horoscope-detail .fortune-tab,
+.horoscope-detail .fortune-summary {
+  box-shadow: 0 12rpx 30rpx rgba(190, 24, 93, 0.07) !important;
+}
+
+.signs-page .signs-hero {
+  border-radius: 34rpx !important;
+  padding: 28rpx 24rpx 24rpx !important;
+}
+
+.signs-page .signs-hero__title {
+  font-size: 46rpx !important;
+}
+
+.signs-page .signs-hero__subtitle {
+  font-size: 26rpx !important;
+  line-height: 1.74 !important;
+}
+
+.signs-page .signs-atlas {
+  grid-template-columns: 1fr !important;
+  gap: 18rpx !important;
+}
+
+.signs-page .atlas-card {
+  padding: 24rpx !important;
+  border-radius: 32rpx !important;
+}
+
+.signs-page .atlas-card__hero {
+  grid-template-columns: 108rpx 1fr !important;
+  gap: 18rpx !important;
+}
+
+.signs-page .atlas-card__avatar {
+  width: 108rpx !important;
+  height: 108rpx !important;
+  border-radius: 30rpx !important;
+}
+
+.signs-page .atlas-card__score {
+  grid-column: 1 / -1;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  margin-top: 6rpx !important;
+  padding: 14rpx 16rpx !important;
+  border-radius: 22rpx !important;
+  background: rgba(255, 240, 247, 0.8) !important;
+  border: 1rpx solid rgba(236, 72, 153, 0.12) !important;
+}
+
+.signs-page .atlas-card__compatibility-list,
+.signs-page .atlas-card__chips,
+.signs-page .atlas-card__focus {
+  gap: 10rpx !important;
+}
+
+.signs-page .atlas-card__compatibility-item {
+  padding: 8rpx 10rpx !important;
+  border-radius: 16rpx !important;
+}
+
+.horoscope-detail .detail-back,
+.compatibility-page .compatibility-share,
+.compatibility-page .compatibility-score__btn,
+.tarot-page .tarot-hero-action,
+.tarot-page .tarot-actions__btn,
+.tarot-page .tarot-draw-stage__btn,
+.tarot-page .tarot-share-button,
+.profile-page .profile-hero-action,
+.profile-page .profile-add-btn,
+.profile-page .profile-list-actions__btn,
+.profile-page .profile-form__btn {
+  min-height: 72rpx;
+  padding: 0 22rpx;
+}
+
+.horoscope-detail .detail-periods {
+  padding: 10rpx !important;
+  border-radius: 999rpx !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  border: 1rpx solid rgba(236, 72, 153, 0.14) !important;
+}
+
+.horoscope-detail .detail-periods__item {
+  min-height: 70rpx !important;
+  border-radius: 999rpx !important;
+}
+
+.horoscope-detail .fortune-tab {
+  padding: 16rpx 14rpx !important;
+  border-radius: 22rpx !important;
+}
+
+.horoscope-detail .fortune-tab__icon {
+  width: 64rpx !important;
+  height: 64rpx !important;
+  border-radius: 20rpx !important;
+}
+
+.horoscope-detail .fortune-panel {
+  gap: 0 !important;
+  overflow: hidden !important;
+  border-radius: 28rpx !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 248, 0.88)) !important;
+  border: 1rpx solid rgba(236, 72, 153, 0.14) !important;
+}
+
+.horoscope-detail .fortune-panel__media {
+  padding: 18rpx 18rpx 0 !important;
+}
+
+.horoscope-detail .fortune-panel__image {
+  border-radius: 24rpx !important;
+}
+
+.horoscope-detail .fortune-panel__content {
+  padding: 18rpx 20rpx 22rpx !important;
+}
+
+.compatibility-page .compatibility-score {
+  border-radius: 28rpx !important;
+}
+
+.compatibility-page .compatibility-score__ring {
+  box-shadow: 0 14rpx 28rpx rgba(190, 24, 93, 0.12) !important;
+}
+
+.tarot-page .tarot-primary-tab {
+  min-height: 92rpx !important;
+  border-radius: 24rpx !important;
+}
+
+.tarot-page .tarot-mode-note,
+.tarot-page .tarot-inline-note,
+.tarot-page .tarot-reading-guide,
+.tarot-page .tarot-overview-card,
+.tarot-page .tarot-library-card {
+  border-radius: 26rpx !important;
+}
+
+.profile-page .profile-form-mask {
+  padding-right: 0 !important;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom)) !important;
+  padding-left: 0 !important;
+  background: rgba(85, 33, 63, 0.18) !important;
+  backdrop-filter: none !important;
+}
+
+.profile-page .profile-form {
+  width: 100% !important;
+  max-height: calc(100vh - 96rpx) !important;
+  padding: 28rpx 24rpx calc(36rpx + env(safe-area-inset-bottom)) !important;
+  border-radius: 36rpx 36rpx 0 0 !important;
+  box-shadow: 0 -18rpx 42rpx rgba(190, 24, 93, 0.12) !important;
+}
+
+.profile-page .profile-form__actions {
+  position: relative !important;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 248, 251, 0.96);
+}
+
+@media screen and (max-width: 430px) {
+  .signs-page .signs-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .signs-page .signs-hero__stats .signs-stat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .signs-page .signs-summary {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  .signs-page .signs-summary__badge {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 18rpx 20rpx !important;
+    border-radius: 22rpx !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+
+  .horoscope-detail .detail-hero {
+    grid-template-columns: 96rpx 1fr !important;
+    align-items: flex-start !important;
+  }
+
+  .horoscope-detail .detail-hero__symbol-panel {
+    width: 96rpx !important;
+    height: 96rpx !important;
+  }
+
+  .horoscope-detail .fortune-tabs,
+  .compatibility-page .compatibility-selectors,
+  .tarot-page .tarot-primary-tabs,
+  .tarot-page .tarot-mode-grid,
+  .tarot-page .tarot-pk-scoreboard,
+  .tarot-page .tarot-pk-columns,
+  .profile-page .profile-actions-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .compatibility-page .compatibility-selectors {
+    gap: 16rpx !important;
+  }
+
+  .compatibility-page .compatibility-heart {
+    width: 84rpx;
+    height: 84rpx;
+    margin: 0 auto;
+  }
+
+  .compatibility-page .compatibility-score {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18rpx !important;
+  }
+
+  .compatibility-page .compatibility-score__ring {
+    margin: 0 auto !important;
+  }
+
+  .compatibility-page .compatibility-score__pair {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .compatibility-page .compatibility-grid,
+  .tarot-page .tarot-library-grid,
+  .profile-page .profile-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .tarot-page .tarot-actions,
+  .tarot-page .tarot-hero-actions,
+  .profile-page .profile-list-actions,
+  .profile-page .profile-form__actions {
+    flex-direction: column !important;
+  }
+
+  .profile-page .profile-quick-grid .profile-quick-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.signs-page .sign-row__trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 10rpx;
+}
+
+.signs-page .sign-row__tag,
+.signs-page .sign-row__trail-item,
+.profile-page .profile-current__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 240, 247, 0.82);
+  border: 1rpx solid rgba(236, 72, 153, 0.12);
+  color: #8b5a73;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.signs-page .sign-row__trail-cartoon {
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.signs-page .sign-row__trail-name {
+  color: #6f3b58;
+}
+
+.horoscope-detail .detail-compatibility__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.horoscope-detail .detail-compatibility__item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1rpx solid rgba(236, 72, 153, 0.12);
+}
+
+.horoscope-detail .detail-compatibility__avatar {
+  width: 72rpx;
+  height: 72rpx;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.92), transparent 34%),
+    linear-gradient(145deg, rgba(255, 244, 248, 0.96), #ffffff);
+  border: 1rpx solid rgba(236, 72, 153, 0.14);
+}
+
+.horoscope-detail .detail-compatibility__cartoon {
+  position: absolute;
+  left: 8rpx;
+  top: 8rpx;
+  font-size: 18rpx;
+  line-height: 1;
+}
+
+.horoscope-detail .detail-compatibility__symbol {
+  color: #be185d;
+  font-size: 34rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.horoscope-detail .detail-compatibility__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.horoscope-detail .detail-compatibility__name {
+  display: block;
+  color: #55213f;
+  font-size: 25rpx;
+  font-weight: 900;
+}
+
+.horoscope-detail .detail-compatibility__meta {
+  display: block;
+  margin-top: 4rpx;
+  color: #8b5a73;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.profile-page .profile-current__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.profile-page .profile-current__chip--solid {
+  color: #fff;
+  background: linear-gradient(135deg, #e94f9b, #fb7185);
+  border-color: transparent;
+}
+
+@media screen and (max-width: 430px) {
+  .horoscope-detail .detail-compatibility__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Final mini program parity pass */
+.page-shell__glow {
+  display: none;
+}
+
+.page-shell__hero,
+.section-card {
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 250, 252, 0.96);
+  backdrop-filter: none;
+  box-shadow: 0 18rpx 36rpx rgba(190, 24, 93, 0.08);
+}
+
+.page-shell__hero::after,
+.section-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.24), transparent 28%);
+}
+
+.page-shell__hero-copy,
+.page-shell__body,
+.section-card__header,
+.section-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+.page-shell__title,
+.page-shell__subtitle {
+  max-width: none;
+}
+
+.page-shell__subtitle {
+  line-height: 1.68;
+}
+
+@media screen and (max-width: 520px) {
+  .page-shell {
+    padding: 32rpx 24rpx calc(156rpx + env(safe-area-inset-bottom));
+  }
+
+  .page-shell__hero {
+    gap: 18rpx;
+    padding: 24rpx 22rpx;
+    border-radius: 30rpx;
+    flex-direction: column;
+  }
+
+  .page-shell__badge {
+    margin-bottom: 10rpx;
+    font-size: 22rpx;
+  }
+
+  .page-shell__title {
+    font-size: 42rpx;
+    line-height: 1.2;
+    margin-bottom: 8rpx;
+  }
+
+  .page-shell__subtitle {
+    font-size: 24rpx;
+  }
+
+  .page-shell__actions {
+    width: 100%;
+  }
+
+  .page-shell__actions > * {
+    width: 100%;
+  }
+
+  .section-card {
+    padding: 24rpx 22rpx;
+    border-radius: 28rpx;
+  }
+
+  .section-card__header {
+    gap: 12rpx;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Final WeChat safety net */
+.page-shell__hero,
+.section-card,
+.first-meeting-page .first-meeting-card,
+.birthday-page .birthday-header,
+.birthday-page .birthday-preview,
+.birthday-page .birthday-card,
+.signs-page .signs-hero,
+.signs-page .signs-overview,
+.signs-page .signs-summary,
+.signs-page .atlas-card,
+.signs-page .sign-row,
+.compatibility-page .compatibility-overview,
+.compatibility-page .compatibility-inline-note,
+.compatibility-page .compatibility-picker,
+.compatibility-page .compatibility-score,
+.compatibility-page .compatibility-bar,
+.compatibility-page .compatibility-text-block,
+.compatibility-page .compatibility-grid__item,
+.horoscope-detail .detail-dossier__card,
+.horoscope-detail .fortune-summary,
+.horoscope-detail .fortune-tab,
+.horoscope-detail .fortune-panel,
+.horoscope-detail .detail-lucky__item,
+.tarot-page .tarot-mode-card,
+.tarot-page .tarot-spread,
+.tarot-page .tarot-reading-panel,
+.tarot-page .tarot-pk-ready,
+.tarot-page .tarot-pk-result,
+.tarot-page .tarot-pk-banner,
+.tarot-page .tarot-interpretation-card,
+.tarot-page .tarot-summary,
+.tarot-page .tarot-history-item,
+.tarot-page .tarot-library-card,
+.profile-page .profile-quick-card,
+.profile-page .profile-list-item,
+.profile-page .profile-setting-item,
+.profile-page .profile-action-card,
+.profile-page .profile-form {
+  background: rgba(255, 250, 252, 0.98) !important;
+  backdrop-filter: none !important;
+}
+
+.page-shell__hero::after,
+.section-card::after,
+.horoscope-detail .fortune-summary::after,
+.horoscope-detail .fortune-panel::after,
+.tarot-page .tarot-overview-card::after,
+.tarot-page .tarot-reading-panel::after,
+.tarot-page .tarot-pk-result::after,
+.profile-page .profile-current::after,
+.profile-page .profile-form::after {
+  display: none !important;
+}
+
+.first-meeting-page .first-meeting-bg,
+.birthday-page .birthday-bg {
+  filter: none !important;
+}
+
+.profile-page .profile-form__actions {
+  position: relative !important;
+  bottom: auto !important;
+  background: rgba(255, 250, 252, 0.98) !important;
+}
+
+.compatibility-page .compatibility-score__ring {
+  background: #fff7fb !important;
+  border: 10rpx solid rgba(233, 79, 155, 0.82) !important;
+  box-shadow:
+    inset 0 0 0 10rpx rgba(248, 216, 231, 0.88),
+    0 14rpx 28rpx rgba(190, 24, 93, 0.1) !important;
+}
+
+/* Final WeChat renderer hardening */
+.page-shell {
+  padding-top: 32rpx !important;
+  padding-right: 24rpx !important;
+  padding-left: 24rpx !important;
+  padding-bottom: 156rpx !important;
+  padding-bottom: calc(156rpx + env(safe-area-inset-bottom)) !important;
+}
+
+.page-shell__hero,
+.section-card {
+  overflow: hidden !important;
+  background: #fffafc !important;
+  border-color: rgba(244, 114, 182, 0.14) !important;
+  box-shadow: 0 18rpx 36rpx rgba(190, 24, 93, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+.page-shell__hero::after,
+.section-card::after,
+.page-shell__glow {
+  display: none !important;
+}
+
+.page-shell__hero-copy,
+.page-shell__body,
+.page-shell__actions,
+.page-shell__actions > * {
+  min-width: 0;
+}
+
+.page-shell__actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 14rpx !important;
+  align-items: flex-start !important;
+}
+
+.page-shell__actions > * {
+  width: auto !important;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 520px) {
+  .page-shell__hero {
+    padding: 24rpx 22rpx !important;
+    border-radius: 30rpx !important;
+    gap: 18rpx !important;
+  }
+
+  .section-card {
+    padding: 24rpx 22rpx !important;
+    border-radius: 28rpx !important;
+  }
+}
+
+/* Codex final WeChat layout pass */
+.page-shell {
+  padding-top: calc(32rpx + env(safe-area-inset-top)) !important;
+  padding-right: 24rpx !important;
+  padding-left: 24rpx !important;
+  padding-bottom: calc(176rpx + env(safe-area-inset-bottom)) !important;
+}
+
+.page-shell__glow {
+  opacity: 0.72;
+}
+
+.page-shell__hero,
+.section-card {
+  overflow: hidden !important;
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.32), transparent 32%),
+    linear-gradient(180deg, rgba(255, 251, 253, 0.98), rgba(255, 244, 248, 0.96)) !important;
+  border: 1rpx solid rgba(236, 72, 153, 0.16) !important;
+  box-shadow: 0 18rpx 42rpx rgba(190, 24, 93, 0.08) !important;
+  backdrop-filter: none !important;
+}
+
+.page-shell__hero::after,
+.section-card::after {
+  display: none !important;
+}
+
+.page-shell__hero {
+  padding: 28rpx 26rpx !important;
+  border-radius: 32rpx !important;
+  gap: 22rpx !important;
+}
+
+/* Page-specific override layer: keep global shell polish, but let redesigned pages own their own card language. */
+.signs-shell .page-shell__hero {
+  display: none !important;
+}
+
+.detail-shell .page-shell__hero {
+  display: none !important;
+}
+
+.compatibility-page .page-shell__hero,
+.tarot-page .page-shell__hero {
+  display: none !important;
+}
+
+.section-card {
+  padding: 26rpx 24rpx !important;
+  border-radius: 30rpx !important;
+}
+
+.page-shell__title {
+  color: #55213f !important;
+  font-weight: 900 !important;
+}
+
+.page-shell__subtitle,
+.section-card__subtitle {
+  color: #8b5a73 !important;
+  line-height: 1.7 !important;
+}
+
+.section-card__title {
+  color: #55213f !important;
+  font-weight: 900 !important;
+}
+
+.page-shell__actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 12rpx !important;
+  align-items: flex-start !important;
+}
+
+.page-shell__actions > * {
+  min-width: 0;
+  width: auto !important;
+}
+
+@media screen and (max-width: 520px) {
+  .page-shell {
+    padding-right: 22rpx !important;
+    padding-left: 22rpx !important;
+    padding-bottom: calc(184rpx + env(safe-area-inset-bottom)) !important;
+  }
+
+  .page-shell__hero {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 26rpx 24rpx !important;
+  }
+
+  .page-shell__actions {
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .page-shell__actions > * {
+    width: 100% !important;
+  }
+}
